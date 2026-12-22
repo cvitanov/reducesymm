@@ -1,0 +1,170 @@
+% setupBiblatex.tex
+% $Author: predrag $ $Date: 2015-10-11 01:09:06 -0400 (Sun, 11 Oct 2015) $
+
+% does standard logical chores, no need to edit
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \usepackage{hyperref} in the document preamble must come last of
+% the loaded packages, not to be over-written, since its job is
+% to redefine many L A T E X commands.
+
+
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage[letterpaper,includemp]{geometry}
+\usepackage{palatino,lettrine}  %first letter of chapters, Gossens ed 2, p.99
+% apparently, must replace  \usepackage{palatino}  by
+%                           \usepackage{mathpazo}
+%                           \usepackage[scaled=.95]{helvet}
+%                           \usepackage{courier}
+\usepackage{makeidx}
+\usepackage{floatpag}       % apply pagestyles to full page floats.
+\usepackage{../book/inputs/prlabels}     %% homemade footer package
+\usepackage{../book/inputs/chapterRefs}  %% homemade chapter references
+%\usepackage{inputs/OUPexercises} %% REMOVE homemade OUP exercises style
+        %% after rotating/float/subfigure packages:
+\usepackage{boxedminipage} % experimenting, might eliminate
+\usepackage[nooneline]{caption} % 2011-07-23 consider switching to floatraw
+\usepackage{calc}       %% for btrackAl       -- AJ
+% \usepackage{citen}    % test it - orders and collapses [1,4,3,2] to [1-4]
+\usepackage{color}
+\usepackage[usenames,table]{xcolor}
+\usepackage{url}
+\usepackage{alltt}
+%\usepackage{ifthen}
+\usepackage{xr}         % can import external labels from book/chapter*.aux,
+                        % can prefix labels, for example DB- (gave up on that...)
+%\usepackage{zref-xr}    % external labels with hyperlinks, , does not work yet
+\usepackage{float}
+\ifsvnmulti
+ \usepackage{svn-multi}
+\fi
+\usepackage[latin1]{inputenc}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+% \usepackage{epstopdf}
+\usepackage[english]{babel} % Recommended
+\usepackage{csquotes}% Recommended
+\usepackage[hyperref=true,
+            url=false,
+            isbn=false,
+            natbib=true,
+            backref=true,
+            style=numeric-comp,
+            backend=bibtex,
+            citereset=chapter,
+            refsection=chapter,
+            maxcitenames=3,
+            maxbibnames=100,
+            block=none]{biblatex}
+%\usepackage{chapterbib}
+\addbibresource{../book/bibtex/ChaosBook.bib}% Syntax for version >= 1.2
+
+\usepackage{array}
+\usepackage{verbatim}
+    \ifboyscout
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhead{}
+\fancyhead[er,ol]{\slshape \leftmark }
+        % subversion label pages
+        \ifsvnmulti
+\fancyfoot[er,ol]{\svnrev\ (\svnfileauthor--\svnfilerev )}
+%\fancyfoot[or]{\svnyear -\svnmonth -\svnday \
+%\svnhour :\svnminute }
+\fancyfoot[el,or]{\svnfilemonth/\svnfileday/\svnfileyear\ \svnkw{RepoFile}}
+%}
+%URL \svnmainurl \svnkw{URL}
+%Filename \svnmainfilename
+        \fi
+    \else
+    \fi %end of boyscout switch
+
+\ifsvnmulti
+	\svnidlong          %experimenting with svn-multi
+	{$HeadURL: svn://zero.physics.gatech.edu/dasbuch/blog/blog.tex $}
+	{$LastChangedDate: 2015-10-11 01:09:06 -0400 (Sun, 11 Oct 2015) $}
+	{$LastChangedRevision: 3243 $}
+	{$LastChangedBy: predrag $}
+	\svnid{$Id: blog.tex 3243 2013-12-06 01:24:28Z xiong $}
+	\svnkwsave{$RepoFile: dasbuch/blog/blog.tex $}
+	\svnRegisterAuthor{burak}{Burak}
+	\svnRegisterAuthor{kaz}{Kazumasa}
+	\svnRegisterAuthor{predrag}{Predrag Cvitanovi{\'c}}
+	\svnRegisterAuthor{siminos}{Evangelos Siminos}
+\fi
+
+\ifboyscout %%%%%%% EDITING VERSION  %%%%%
+  \typeout{============ boyscout =====}
+  \newcommand{\booktype}{boyscout}
+  \printlabels            %% turns on labeling of equations on margins
+  %bug: cannot generate \makeindex with comments on margins
+  \usepackage{showidx}          %% display index entries on margins
+  % \usepackage{showlabels}     %% failed to make this work
+\else        %%%%%%% PUBLIC, WEB VERSIONS  %%%%%
+  \typeout{============ public version =====}
+  \newcommand{\booktype}{ChaosBook.org}
+  %\usepackage{makeidx}
+  \makeindex    %% generate index file book.idx
+\fi
+
+%%%%%%%% HYPERLINKED PDF VERSION %%%%%%%%%%%%%%%%%%%%
+  \usepackage[pdftex]{graphicx} % test switch to pdflatex?
+  \usepackage{txfonts}        % Times fonts for pdflatex
+   % prepare hyperlinked WWW/chapters/ChaosBook.pdf
+    	      %% pdfmark produces Acroread index:
+    \usepackage[colorlinks]{hyperref} %% hyperlinks
+    	      %% TEMPORARILY COMMENTED OUT backref:
+    %	      pdfmark,colorlinks,backref]{hyperref}
+    % blog had \usepackage[pdftex,colorlinks]{hyperref}
+\usepackage{doi}
+
+%\graphicspath should be replaced by environment variable TEXINPUTS ?
+\graphicspath{{../book/figs/}}  %% directories with non-postscript graphics files
+% \graphicspath{{../book/figs/}{../book/Fig/}}
+
+\hypersetup{
+   pdfauthor={Predrag Cvitanovic' et al},
+   pdftitle={ChaosBook.org blog},
+   pdfkeywords={chaos} {nonlinear dynamics} {ChaosBook},
+   bookmarks=true,         % show bookmarks bar?
+   unicode=false,          % non-Latin characters in Acrobat.s bookmarks
+   pdftoolbar=true,        % show Acrobat.s toolbar?
+   pdfmenubar=true,        % show Acrobat.s menu?
+   pdffitwindow=true,     % window fit to page when opened
+   pdfstartview={FitH},    % fits the width of the page to the window
+   pdfnewwindow=true,      % links in new window
+   colorlinks=true,       % false: boxed links; true: colored links
+   linkcolor=red,          % color of internal links (change box color with linkbordercolor)
+   citecolor=green,        % color of links to bibliography
+   filecolor=magenta,      % color of file links
+   urlcolor=cyan           % color of external links
+	   }
+
+\OUPfalse   % def.tex macros
+%\OUPtrue   % OUPdef.tex macros
+
+%%%%%%%%%%%%% QFT NOTES VS DASBUCH  %%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%% WHERE ARE WE? %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% MACHINE BLIND VERSION:
+%
+\providecommand{\basedirectory}{}
+% \providecommand{\basedirectory}{{$\sim$}DasBuch/book/}
+
+%%%%%%%%%%%%%%% PAGE STYLE (to write footers) %%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\newcommand{\inputfile}{ }  % the rest is in the prlabels.sty
+\newcommand{\version}{}
+
+%%%%%%%%%%%%%%% Oxford UP tweaks %%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\listofsections}[1]{} % ChaosBook does not do this
+%\newcommand{\thebibliographybychapter}{\begin{thebibliography}}
+%\renewcommand{\endthebibliographybychapter}{\end{thebibliography}}
+
+%%%%%%%%%%%%% OTHER SETUPS  %%%%%%%%%%%%%%%%%%%%
+
+    \setcounter{tocdepth}{1}        %% do not list subsections in contents
+    \floatpagestyle{empty}  % removes headings for table floats
+    \renewcommand{\textfraction}{0.1} % minimum of text on page with float
+
+%%%%%%%%% EVENTUALLY DELETE ALL BELOW THIS LINE  %%%%%%%%%%

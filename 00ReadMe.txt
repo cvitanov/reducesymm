@@ -58,6 +58,9 @@ dasgroup/
 bibtex/dasgroup.bib
     group theory blog
 
+dasbuchAI/
+    Gábor Vattay project of publishing ChaosBook
+
 tingnan/
     Tingnan Zhang Spring 2014 deterministic diffusion project
 

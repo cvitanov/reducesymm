@@ -1,0 +1,166 @@
+% setup.tex
+% $Author: predrag $ $Date: 2017-06-28 14:05:55 -0400 (Wed, 28 Jun 2017) $
+
+% does standard logical chores, no need to edit
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% version 15.9                                  Predrag  Jun 26 2017
+% moving to biber
+% version 15.6                                  Predrag  Mar 14 2015
+% removed \ifarticle
+% version 11.9.5                                Predrag  Jun  3 2008
+% replaced prepare_pdf, \bookType by \ifPDF, \ifboyscout
+% version 11.7                                  Predrag  Jul 22 2006
+% added \newif\ifarticle
+% version 9.4.0                                 Predrag  Jun  6 2003
+% tried restoring  Krogh's bibliography hack chapterRefs.sty in ps version
+% version 9.3.8                                 Predrag  Jan 26 2003
+% bookType.tex sets logical variables \versionType, \bookType, QFT
+
+%%%%%%%%%%%%% PACKAGES FOR ALL VERSIONS %%%%%%%%%%%%%%%%%%%%
+% \usepackage{hyperref} in the document preamble must come last of
+% the loaded packages, not to be over-written, since its job is
+% to redefine many L A T E X commands.
+
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage[letterpaper,includemp]{geometry}
+\usepackage{palatino,lettrine}  %first letter of chapters, Gossens ed 2, p.99
+%\usepackage{bm}
+% apparently, must replace  \usepackage{palatino}  by
+%                           \usepackage{mathpazo}
+%                           \usepackage[scaled=.95]{helvet}
+%                           \usepackage{courier}
+\usepackage{makeidx}
+\usepackage{floatpag}       % apply pagestyles to full page floats.
+\usepackage{inputs/prlabels}     %% homemade footer package
+% Predrag  removed chapterRefs for biber-ing ChaosBook.org    2017-06-25
+%\usepackage{inputs/chapterRefs}  %% homemade chapter references
+%\usepackage{inputs/OUPexercises} %% REMOVE homemade OUP exercises style
+        %% after rotating/float/subfigure packages:
+\usepackage{boxedminipage} % experimenting, might eliminate
+\usepackage[nooneline]{caption} % 2011-07-23 consider switching to floatraw
+\usepackage{calc}       %% for btrackAl       -- AJ
+% \usepackage{citen}    % test it - orders and collapses [1,4,3,2] to [1-4]
+\usepackage{url}
+%\usepackage[hyphens]{url} % also fails to break up url's
+%\makeatletter          % also fails to break up url's
+%\g@addto@macro{\UrlBreaks}{\UrlOrds}
+%\makeatother
+\ifboyscout %%%%%%% EDITING VERSION  %%%%%
+  \typeout{============ boyscout =====}
+  \newcommand{\booktype}{boyscout}
+  \printlabels            %% turns on labeling of equations on margins
+  %bug: cannot generate \makeindex with comments on margins
+  \usepackage{showidx}          %% display index entries on margins
+  % \usepackage{showlabels}     %% failed to make this work
+\else        %%%%%%% PUBLIC, WEB VERSIONS  %%%%%
+  \typeout{============ public version =====}
+  \newcommand{\booktype}{ChaosBook.org}
+  %\usepackage{makeidx}
+  \makeindex    %% generate index file book.idx
+\fi
+
+\ifPDF %%%%%%%% HYPERLINKED VS PAPER PDF VERSIONS %%%%%%%%%%%%%%%%%%%%
+  \usepackage[dvips]{graphicx}
+  % \usepackage[pdftex]{graphicx} % test switch to pdflatex?
+  \usepackage{txfonts}        % Times fonts for pdflatex
+  \ifpaper % prepare public B&W pdf individual chapters:
+    \usepackage[T1]{fontenc}    % if European characters needed
+                                % must come before {inputenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{times}            % option clash for [latin1]{inputenc}?
+    % \usepackage{aeguill}        % fakes Eurepen PS fonts
+    % \usepackage{pxfonts}        % Palatino fonts for pdflatex
+  \else % prepare hyperlinked WWW/chapters/ChaosBook.pdf
+    \usepackage[dvips]{color}
+    % \PassOptionsToPackage{hyphens}{url} failed to break long url's
+    	      %% pdfmark produces Acroread index:
+    \usepackage[pdfauthor={Predrag Cvitanovic' et al}%
+                pdftitle={Chaos: Classical and Quantum},%
+                pdfmark,
+                %backref,    %% TEMPORARILY COMMENTED OUT
+                pdfkeywords={chaos} {nonlinear dynamics} {ChaosBook},
+                bookmarks=true,         % show bookmarks bar?
+                unicode=true,          % non-Latin characters in Acrobat.s bookmarks
+                pdftoolbar=false,        % show Acrobat.s toolbar?
+                pdfmenubar=false,        % show Acrobat.s menu?
+                pdffitwindow=true,     % window fit to page when opened
+                %pdfstartview={FitH},    % fits the width of the page to the window
+                pdfnewwindow=true,      % links in new window
+                colorlinks=true,       % false: boxed links; true: colored links
+                linkcolor=red,          % color of internal links (change box color with linkbordercolor)
+                citecolor=green,        % color of links to bibliography
+                filecolor=magenta,      % color of file links
+                urlcolor=cyan           % color of external links
+                ]{hyperref} %% hyperlinks
+\renewcommand{\UrlBreaks}{\do\/\do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m\do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\d\o\z\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z}
+\usepackage{breakurl} % desperate attempt
+\fi
+\else % prepare the public PostScript chapters version, now abandoned
+  \usepackage[T1]{fontenc}      % must come before {inputenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{times}            % option clash for [latin1]{inputenc}?
+  \usepackage[dvips]{graphicx}
+\fi
+
+\OUPfalse   % def.tex macros
+%\OUPtrue   % OUPdef.tex macros
+
+%%%%%%%%%%%%% QFT NOTES VS DASBUCH  %%%%%%%%%%%%%%%%%%%%
+
+    \newboolean{prepare_QFT}
+\ifdasbuch % ignore the Quantum Field Theory lectures:
+    \newcommand{\lectures}{DasBuch}   %% prepare DasBuch
+    \setboolean{prepare_QFT}{false}
+    %% eliminate chapter contents
+    \usepackage{mtcoff}
+\else % prepare the Quantum Field Theory lectures:
+    \newcommand{\lectures}{QFT}      %% prepare QFT lectures
+    \setboolean{prepare_QFT}{true}
+    %% provides chapter contents
+    %% conflicts with hyperref package
+    \usepackage{minitoc}
+\fi
+
+%%%%%%%%%%%%%%%%%%%%%% WHERE ARE WE? %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% OPTIMAL:
+% input a single line file that tells you where you are texing at
+%
+%       \providecommand{\basedirectory}{ronnie\@felix/asc/book/}
+%
+% or something like it.  Put this file outside the book subdirectory, in
+% your own TEXINPUTS path, so when you ftp things back and forth
+% the basedirectory.tex file will remain unchanged on each machine.
+% then uncomment
+%\input{basedirectory}
+%
+% MACHINE BLIND VERSION:
+%
+\providecommand{\basedirectory}{}
+% \providecommand{\basedirectory}{{$\sim$}DasBuch/book/}
+%
+
+%%%%%%%%%%%%%%% PAGE STYLE (to write footers) %%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\newcommand{\inputfile}{ }  % the rest is in the prlabels.sty
+\newcommand{\version}{}
+
+%%%%%%%%%%%%%%% Oxford UP tweaks %%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\listofsections}[1]{} % ChaosBook does not do this
+%\newcommand{\thebibliographybychapter}{\begin{thebibliography}}
+%\renewcommand{\endthebibliographybychapter}{\end{thebibliography}}
+
+%%%%%%%%%%%%% OTHER SETUPS  %%%%%%%%%%%%%%%%%%%%
+
+    \setcounter{tocdepth}{1}        %% do not list subsections in contents
+    \floatpagestyle{empty}  % removes headings for table floats
+    \renewcommand{\textfraction}{0.1} % minimum of text on page with float
+
+%\graphicspath should be replaced by environment variable TEXINPUTS
+\graphicspath{{../book/Fig/}}     %% directories with graphics files
+%\graphicspath{{./Fig/}{./otherFigs/}}  %% for each directory
+
+
+%%%%%%%%% EVENTUALLY DELETE ALL BELOW THIS LINE  %%%%%%%%%%
+
+% \usepackage{pifont}              %% REMOVE: adds zingbat ps symbols

@@ -1,0 +1,2015 @@
+\Chapter{VanVleck}{25dec26}{Semiclassical evolution}
+\listofsections{0}
+% $Author: predrag $ $Date: 2024-05-27 19:19:54 -0400 (Mon, 27 May 2024) $
+% \label{c-VanVleck}
+
+% Vattay        25dec26
+% Predrag    8dec2010
+% Raenell   18May2004
+% Predrag   19jan2004   inserted a pre-Maslov index sect
+% Niall     24jul2004   small comments
+% Predrag   12jun2003
+% Dorte      5dec2002
+% Predrag    4apr2002
+% PC:               excerpted from semiclasic.tex
+% Predrag   04feb2002
+% Dorte     22jan2002
+% Gregor        13jul2000
+% Predrag       fall99
+% Predrag       18jul97
+% Vattay        11apr97
+
+%includegraphics:
+%  chili.pdf
+%	f_hamilton_wave
+%	f-semicl-fold
+%	f-semicl-DenEvo
+%	f-semicl-PrpEvo.pdf
+%  i-4-pedestrian.pdf
+% thisWay.pdf
+%  w11-1bicycle.pdf
+
+\begin{bartlett}
+William Rowan Hamilton was born in 1805. At three he could read English;
+by four he began to read Latin, Greek and Hebrew, by ten he read Sanskrit,
+Persian, Arabic, Chaldee, Syrian and sundry Indian dialects. At age seventeen
+he began to think about optics, and worked out his great principle
+of ``Characteristic Function.''
+\bauthor{
+        Turnbull,
+        {\em Lives of Mathematicians}
+}
+\end{bartlett}
+
+\authorGVGTPC
+
+\noindent
+\lettrine[lines=3,lraise=0.1,lhang=0.2]{S}{emiclassical approximations}
+%Semiclassical approximations
+to quantum mechanics are valid in the regime where
+the de Broglie wavelength $\lambda\sim \hbar/p$ of a
+particle with momentum $p$ is much {shorter}
+than the length scales across which the potential of the system changes
+significantly.
+In the short wavelength approximation the particle is a
+point-like object bouncing off potential walls,
+the same way it does in the deterministic mechanics. The
+novelty of quantum mechanics is the interference of the
+point-like particle with other versions of itself
+traveling along different deterministic trajectories,
+a feat impossible in  deterministic mechanics.
+%Combining deterministic dynamics and wave interference
+%makes it possible to approximate quantum operators
+%in the short wave length -- or semiclassical limit.
+%which
+%often turns out to be a surprisingly
+%good approximation to exact quantum mechanics.
+% \PC{semiclassical periodic orbit interfere no more than the
+% deterministic ones?}
+\toRem{hbarzero}
+The short wavelength -- or semiclassical -- formalism is developed
+by formally taking the limit $\hbar\rightarrow 0$ in quantum mechanics
+in such a way that quantum quantities go to their
+deterministic counterparts.
+\index{de Broglie wavelength}
+\index{quantum!interference}
+\index{characteristic!function}
+\GT{Debatable; this limit is quite tricky in general ....}~
+ \PC{find the full reference to Turnbull}
+\PC{Brack has a nice discussion of de Broglie wavelength}
+%\PC{modify c-semiclassic references to c-VanVleck throughout}
+
+
+%\section{Semiclassical evolution}
+%\section{Madelung fluid}
+%\label{sec:semi-evo}
+%
+% We assume that the reader has been exposed to basic concepts of
+% deterministic mechanics
+% % \rf{Landau59b,arnold89}
+% such as action, Hamiltonian, Lagrangian,
+% Hamilton-Jacobi equations, continuity equation of hydrodynamics.
+% \PC{Gabor's sense of humor:
+% If this is not the case,  we suggest you to read \refrefs{Landau59b,arnold89}
+% beforehand.
+% }
+
+\section{Hamilton-Jacobi theory}
+\label{s:HamJac}
+
+We saw in \refchap{c-WKB} that for a 1-\dof\ particle moving
+in a slowly varying potential, it makes sense to generalize
+the free particle wave function \refeq{WKBfree}
+to a wave function
+\PC{include qm.tex remarks}
+%\GT{Which remark?}
+\beq
+\psi(q,t) = A(q,t) e^{iR(q,t)/\hbar}
+\,,
+\ee{WKB}
+%where
+with slowly varying (real) amplitude $A(q,t)$ and rapidly
+varying (real) phase
+$R(q,t)$.
+%are assumed to be slowly varying real functions of the coordinates.
+its phase and magnitude.
+\exerbox{e-WKB}
+The time evolution of
+%a WKB ansatz wave function \refeq{WKB}
+the phase and the magnitude of $\psi$ follows
+from the Schr\"odinger equation \refeq{QMHam}
+\beq
+\left(
+i \hbar {\partial ~ \over \partial t}
++ \frac{\hbar^2}{2m} {\partial^2 \over \partial q^2}
+- V(q)
+\right) \psi(q,t) = 0
+\,.
+\ee{QMHamTV}
+% Take for concreteness a Hamiltonian $\hat{H}$ of form \refeq{classHam},
+Assume $A\neq 0$, and separate out the real and the imaginary parts.
+We get two equations:
+The real part governs the time evolution of the phase
+\beq
+{\partial R \over \partial t} +\frac{1}{2m}\left({\partial R \over \partial q}\right)^2
+   + V(q)-\frac{\hbar^2}{2m}\frac{1}{A}{\partial^2  \over \partial q^2} A=0
+\,,
+\ee{ReSchr}
+and the imaginary part the time evolution of the amplitude
+\exerbox{e-1DharmOsc}
+\exerbox{e-1DlinPot}
+\beq
+{\partial A \over \partial t}
++ \frac{1}{m} \sum_{i=1}^\DOF  {\partial A \over \partial q_i}
+                           {\partial R \over \partial q_i}
++ \frac{1}{2m} A {\partial^2 R \over \partial q^2}
+ = 0
+\,.
+\ee{ImSchr}
+\exerbox{e-DdimQuadP}
+
+%By making the WKB-ansatz, we converted
+In this way a linear PDE for a complex wave function is converted
+into a set of coupled non-linear PDE's
+for real-valued functions $R$ and $A$.
+\index{WKB}
+The coupling term in \refeq{ReSchr} is, however, of order $\hbar^2$ and
+thus small in the semiclassical limit $\hbar\to 0$.
+
+Now we generalize the
+\index{WKB}
+{\em Wentzel-Kramers-Brillouin}
+% {\em Wentzel-\-Kramers-\-Brillouin}
+(WKB) {\em ansatz} for 1-\dof\ dynamics to
+the Van Vleck {\em ansatz} in arbitrary dimension:
+we assume the
+magnitude $A(q,t)$
+varies slowly compared to the phase $R(q,t)/\hbar$, so we
+drop the $\hbar$-dependent term.
+In this approximation the phase $R(q,t)$ and the corresponding
+``momentum field''
+$\frac{\partial R}{\partial q} (q,t)$ can be determined from the amplitude
+independent equation
+\index{Hamilton!-Jacobi equation}
+\beq
+{\partial R \over \partial t} + H\left(q,{\partial R \over \partial q}\right)=0
+%   \partial_t R+\frac{1}{2m}({\partial R \over \partial q})^2 + V(q)=0
+\,.
+\ee{ham_jac}
+In classical mechanics this
+equation is known  as the {\em Hamilton-Jacobi equation}.
+We will refer to this step (as well as all leading order in $\hbar$
+approximations to follow) as
+ the {\em semiclassical approximation} to wave mechanics,
+and from now on work only within this approximation.
+
+\index{semiclassical!approximation}
+
+\PC{add Artuso lects. p.29 density, semicl. momentum}
+
+\subsection{Hamilton's equations}
+%\subsection{Hamilton's wave mechanics}
+\label{s-HamEqs}
+
+\index{Hamilton!equations}
+
+\noindent
+We now solve the nonlinear partial differential equation
+\refeq{ham_jac}
+in a way the 17 year old Hamilton might have solved it. The
+main step is
+the step leading from the nonlinear PDE
+\refeq{15.7a}
+to Hamilton's ODEs
+\refeq{Ham_eqs}.
+If you %feel that you
+already understand the Hamilton-Jacobi theory, you
+can safely skip this section.
+
+\fastTrack{s-DensEvol}
+
+The wave equation \refeq{QMHam}
+describes how the wave function $\psi$
+evolves with time, and if you think of $\psi$ as an (infinite
+dimensional) vector, position $q$ plays a role of an index.
+In one spatial dimension the phase
+$R$ plotted as a function of
+the position $q$ for two different times looks something like
+\reffig{f-Ham-char}\,(a):
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\FIG{
+\includegraphics[width=0.85\textwidth]{f_hamilton_wave}
+}{
+Time evolution of $R(q,t)$
+}{
+(a)
+A phase $R(q,t)$ plotted as a function of
+the position $q$ for two infinitesimally close times.
+(b)
+The phase $R(q,t)$ transported by a swarm of ``particles''.
+The Hamilton's equations \refeq{Ham_eqs} construct $R(q,t)$ by transporting
+$q_0 \to q(\zeit)$ and the slope of $R(q_0,\zeit_0)$, that is $p_0 \to p(\zeit)$.
+}{f-Ham-char}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The phase $R(q,t_0)$ deforms smoothly with time into the phase $R(q,t)$ at
+time $t$.  Hamilton's idea was to let a swarm of particles transport
+$R$ and its slope $\partial R / \partial q$ at $q$ at initial time
+$t=t_0$ to a corresponding $R(q,t)$ and its slope at time $t$,
+\reffig{f-Ham-char}\,(b).  For notational convenience, define
+\beq
+p_i=p_i(q,t) :={\partial R \over \partial q_i}
+\,, \quad i=1,2,\dots,\DOF
+\,.
+\ee{(1a)}
+We saw earlier that \refeq{ReSchr} reduces in the semiclassical
+approximation to the {Hamil\-ton-Jacobi} equation \refeq{ham_jac}.
+%We shall
+To make life simple, we shall assume
+throughout this chapter
+that the Hamilton's function
+$H(q,p)$
+%can be written as a sum of kinetic and potential parts as in
+%\refeq{classHam}, and that it
+does not depend explicitly  on time $t$,
+ \ie, the energy is conserved.
+\index{Hamiltonian}
+
+To start with, we
+%will for simplicity
+also assume that the function $R(q,t)$
+is smooth and well defined for every $q$ at the
+initial time $t$. This is true for sufficiently short
+times; as we will see later,
+$R$
+%in general
+develops folds and becomes multi-valued as $t$ progresses. Consider now
+the variation of the function $R(q,t)$ with
+respect to independent infinitesimal variations
+of the time and space coordinates $dt$ and $dq$,
+\reffig{f-Ham-char}\,(a)
+\beq
+d R = \frac{\partial R}{\partial t} d t
+     + {\partial R \over \partial q} d q
+\,.
+\ee{dR}
+Dividing through by $d t$ and substituting \refeq{ham_jac} we obtain
+the total derivative of $R(q,t)$ with respect to time {\em along
+the as yet
+arbitrary direction} $\dot{q}$, that is,
+\beq
+{d R \over dt}(q,\dot{q},t)  = - H(q,p) + \dot{q} \cdot p \,.
+\ee{dS_dt}
+Note that the ``momentum'' $p = \partial R /\partial q$ is a
+well defined function of $q$ and $t$.
+In order to integrate $R(q,t)$ with the help of \refeq{dS_dt}
+we also need to know how $p = \partial R /\partial q$ changes along $\dot{q}$.
+%One obtains
+Varying $p$ with respect to independent infinitesimal variations $dt$ and
+$dq$ and substituting the Hamilton-Jacobi equation \refeq{ham_jac}
+yields
+\[ d {\partial R \over \partial q} =
+{\partial^2 R \over \partial q \partial t} d t
++{\partial^2 R \over \partial q^2}  d q =
+- \left({\partial H \over \partial q}
++ {\partial H \over \partial p}{\partial p \over \partial q}\right)d t
++ {\partial p \over \partial q} d q\, .
+\]
+Note that $H(q,p)$ depends on $q$ also through $p(q,t) =
+\partial R/\partial q$, hence the ${\partial H \over \partial p}$ term in the
+above equation.  Dividing again through by $d t$ we get the time
+derivative of
+$ \partial R /\partial q$,
+%along $\dot{q}$,
+that is,
+\beq
+\dot{p}(q,\dot{q},t) +\frac{\partial H}{\partial q} =
+\left(\dot{q} -\frac{\partial H}{\partial p}\right)
+{\partial p \over \partial q}
+\,.
+\ee{15.7a}
+%This equation
+Time variation of $p$ depends not only on the yet unknown $\dot{q}$, but
+also  on the second derivatives of $R$ with respect to
+$q$ with yet unknown time dependence.
+%The differential equation \refeq{15.7a} becomes,
+However,
+%particularly simple
+if we
+{\em choose} $\dot{q}$ (which was arbitrary, so far) such that the right
+hand
+side of the above equation vanishes,
+%that is, we look at changes along $\dot{q} = \frac{\partial H}{\partial p}
+%(q,t)$. As a consequence,
+we can calculate
+the function $R(q,t)$ along a specific
+%path
+trajectory $(q(\zeit),p(\zeit))$
+%in $q$ space
+given
+by integrating the ordinary differential equations
+\beq
+\dot{q} = \frac{\partial H(q,p)}{\partial p~~}, \quad\quad
+\dot{p} = -\frac{\partial H(q,p)}{\partial q~~}
+\,
+\ee{Ham_eqs}
+with initial conditions
+\beq
+q(t_0) = q', \qquad p(t_0)  = p' = {\partial R \over \partial q}(q',t_0).
+\ee{bound-cond-act}
+%The equations
+ \toSect{s-HamFlows}
+We recognize \refeq{Ham_eqs} as Hamilton's equations of
+motion of classical mechanics.
+The miracle happens in the step leading from \refeq{ham_jac}
+to
+\refeq{15.7a} -- if you missed it, you have missed the point.
+Hamilton derived his equations contemplating optics - it took
+him three more years to realize that all of Newtonian
+dynamics can be profitably recast in this form.
+% and the path $q(\zeit)$ is the line along which the phase function $R$ is
+%minimal.
+
+$\dot{q}$ is no longer an independent function, and
+the
+%function
+phase  $R(q,t)$ can now be computed by integrating equation
+\refeq{dS_dt} along the trajectory
+%path
+$(q(\zeit), p(\zeit))$
+\bea
+R(q,\zeit) &=& R(q',\zeit_0) + \HamPrincFct{q}{\zeit;q'}{\zeit_0}{}  \continue
+R(q,\zeit;q',\zeit_0) &=&
+\int_{\zeit_0}^{\zeit}d\tau\left[\dot{q}(\tau) \cdot p(\tau)
+                                 - H(q(\tau),p(\tau))\right]
+\, ,
+\label{S_along_x}
+\eea
+with
+%boundary
+the initial conditions \refeq{bound-cond-act}.
+In this way the Hamilton-Jacobi {\em partial} differential equation
+\refeq{ReSchr}
+is solved by integrating a set of {\em ordinary} differential equations,
+Hamilton's equations.
+In order to determine $R(q,t)$ for arbitrary $q$ and $t$  we have
+to find a $q'$ such that the trajectory starting in
+$(q',p'=  \partial_{q} R(q',t_0))$ reaches $q$ in time $t$ and
+then compute $R$ along this trajectory, see \reffig{f-Ham-char}\,(b).
+The integrand of
+\refeq{S_along_x} is known as the {\em Lagrangian},
+\index{Lagrangian}
+\beq
+L(q,\dot{q},t) = \dot{q}\cdot p - H(q,p,t)
+\,.
+\ee{Lgrngn}
+A variational principle lurks here, but
+we shall not make much fuss about it as yet.
+
+Throughout this chapter we assume that the energy is conserved, and
+that the only time dependence of $H(q,p)$ is through $(q(\tau),p(\tau))$,
+so the value of $\HamPrincFct{q}{t;q'}{t_0}{}$ does not depend on $t_0$,
+but only on the elapsed time $t-t_0$. To simplify notation we will
+set $t_0=0$ and write
+\[
+\HamPrincFct{q}{q'}{t}{}=\HamPrincFct{q}{t;q'}{0}{}
+\,.
+\]
+The initial momentum of
+the particle must coincide with the initial momentum of the
+trajectory connecting $q'$ and $q$:
+\PC{rethink}
+\beq
+p' =
+{\partial ~ \over \partial q'} R(q',0)=
+- {\partial ~ \over \partial q'} \HamPrincFct{q}{q'}{t}{}.
+\ee{sol}
+\exerbox{e-Rqqt}
+%The integrand in \refeq{S_along_x} is the {\em Lagrangian}
+%\index{Lagrangian}
+%of classical mechanics
+%\beq
+%L(q,\dot{q})  = \dot{q} \cdot p - H(q,p)
+%\,,
+%\ee{Lgrngn}
+%whose integral along the trajectory
+%determines the evolution of the phase $R(q,t)$
+%\bea
+%R(q,t) &=& \HamPrincFct{q}{q'}{t}{} + R(q',0)
+%   \continue %\,,\qquad
+%\HamPrincFct{q}{q'}{t}{} &=& \int_{0}^{\zeit} d\tau L(q(\tau),\dot{q}(\tau))
+%\,.
+%\label{HamPF}
+%\eea %ee{lac}
+The function $\HamPrincFct{q}{q'}{t}{}$ is known as
+{\em Hamilton's principal function}.
+\index{Hamilton!principal function}
+\exerbox{e-1DharmOscRqqt}
+
+To summarize: Hamilton's achievement was to trade in
+the Hamilton-Jacobi {\em partial} differential equation \refeq{ham_jac}
+describing the evolution of a wave front for a finite number of
+{\em ordinary} differential equations of motion,
+with the
+initial phase $R(q,0)$ incremented by the integral \refeq{S_along_x}
+evaluated along
+the phase space trajectory $(q(\tau),p(\tau))$.
+
+\subsection{Action}
+
+Before proceeding, we note in passing a few facts about Hamiltonian
+dynamics that will be needed for the construction of semiclassical
+Green's functions.
+If the energy is conserved,
+%   $H(q(\tau),p(\tau))=E$, and
+the $\int H(q,p) d\tau$ integral
+in \refeq{S_along_x} is simply $Et$. The first term,
+or the {\em action}
+\index{Legendre transform}
+\index{action}
+\beq
+S(q,q',E)  = \int_{0}^{\zeit}d\tau\, \dot{q}(\tau) \cdot p(\tau)
+       = \int_{q'}^q dq \cdot p
+\ee{action}
+is integrated along a trajectory from $q'$ to $q$ with a fixed
+energy $E$.
+By \refeq{S_along_x} the action is a
+% $t \to E$ time to energy
+Legendre transform of Hamilton's principal function
+\beq
+S(q,q',E)  = \HamPrincFct{q}{q'}{t}{} + Et
+\,.
+\ee{action1}
+The time of flight $t$
+along the
+trajectory connecting $q' \to q$ with fixed
+%by the
+energy $E$
+%for this fixed energy
+is given by
+\beq
+{\partial ~ \over \partial E} S(q,q',E) = t
+\,.
+\ee{dS/dE}
+The way to think about
+%relation
+the formula \refeq{action1} for action is that the time
+of flight is a function of the energy,
+$t=t(q,q',E)$. The left hand side is explicitly a function of $E$;
+the right hand side is an implicit function of $E$ through energy
+dependence of the flight time $t$.
+
+Going in the opposite direction, the energy of a trajectory
+$E=E(q,q',t)$ connecting $q' \to q$
+with a given time of flight $t$ is given by the derivative of
+Hamilton's principal function
+\beq
+{\partial ~ \over \partial t} \HamPrincFct{q}{q'}{t}{} = - E
+\,,
+\ee{dR/dt}
+and the second variations of $R$ and $S$
+are related in the standard way of Legendre transforms:
+\beq
+{\partial^2 ~ \over \partial t^2} \HamPrincFct{q}{q'}{t}{}
+{\partial^2 ~ \over \partial E^2}  S(q,q',E)
+    =  -1
+\,.
+\ee{d2R/dt2}
+A geometric visualization of what the phase evolution looks like
+%will be essential
+is very helpful in understanding the origin of
+\maslov\  indices to be introduced in what follows.
+\toSect{sec:semi-wave}
+Given an initial phase $R(q,t_0)$,
+the gradient ${\partial_q R }$ defines a $\DOF$-dimensional
+{\em Lagrangian manifold}
+\index{Lagrangian!manifold}
+$(q,\, p={\partial_q R }(q))$ in the full $2\DOF$ dimensional phase space
+$(q,p)$. The defining property of this manifold
+is that any contractible loop $\gamma$ in it has zero action,
+\[
+0  = \oint_\gamma  dq \cdot p ,
+\]
+a fact that follows from the definition of $p$ as a gradient,
+and the Stokes theorem.
+\index{Stokes theorem}
+Hamilton's equations of motion preserve this property and map
+a  Lagrangian manifold into a  Lagrangian manifold
+at a later time. $t$
+
+
+Returning back to the main line of our argument:
+so far we have determined the wave function phase $R(q,t)$.
+Next we show that the
+velocity field given by the Hamilton's equations
+together with the continuity
+equation determines the amplitude of the wave function.
+
+\subsection{Density evolution}
+\label{s-DensEvol}
+
+To obtain the full solution of the Schr\"odinger equation
+\refeq{QMHam}, we also have to integrate \refeq{ImSchr}.
+\[
+% \rho =
+\rho(q,t) := A^2 = \psi^\ast\psi
+\]
+plays the role of a density.
+To the leding order in $\hbar$,
+the gradient of $R$ may be interpreted as the
+semiclassical
+momentum density
+\[
+\psi(q,t)^\ast(-i \hbar {\partial ~ \over \partial q}) \psi(q,t)\,=\,
+-i \hbar A{\partial A \over \partial q}
++\rho {\partial R \over \partial q}
+\,.
+\]
+Evaluated along the trajectory $(q(\zeit),p(\zeit))$,
+the amplitude equation \refeq{ImSchr} is equivalent to the
+continuity equation \refeq{ContEq} after multiplying
+\refeq{ImSchr} by $2 A$, that is
+\PublicPrivate{}{
+\exerbox{e-cont}
+    }
+\beq
+{\partial \rho\over \partial t} + % {1 \over m}
+{\partial \over \partial q_i} (\rho v_i) = 0
+\,.
+\ee{cont}
+\index{continuity equation}
+% \PC{use Holland\rf{Holland93} discussion here}
+Here, $ v_i = \dot{q}_i =p_i/m$ denotes a velocity
+field, which is in
+turn determined by the gradient of $R(q,t)$, or the
+{\em Lagrangian manifold} $(q(\zeit),p(\zeit)=\partial_q R (q,t))$,
+\[
+v=\frac{1}{m}{\partial ~ \over \partial q} R(q,t).
+\]
+%Knowing the solutions for the phase
+As we already know how to solve the Hamilton-Jacobi equation
+\refeq{ham_jac},
+we can
+%immediately obtain
+also solve for the density evolution as follows:
+
+The density $\rho(q)$ can be
+%interpreted as a probability density or may likewise be
+visualized as the
+density of a configuration space flow $q(\zeit)$ of
+a swarm of hypothetical particles; the
+trajectories $q(\zeit)$ are solutions of Hamilton's equations
+with initial conditions given by $(q(0) = q', p(0) = p' =
+\partial_q R (q',0))$.
+
+If we take a small configuration space volume $d^\DOF q$ around some
+point $q$ at time $t$, then the number of particles in it
+is $\rho(q,t)d^\DOF dq$. They started initially  in a
+small volume $d^\DOF q'$ around the point $q'$ of the configuration
+space. For the moment, we assume that there is
+only one solution,  the case of  several paths  will
+be considered below.
+The number of particles at time $t$ in the volume is
+the same as the number of particles in the initial volume at $t=0$,
+\[
+\rho(q(\zeit),t)d^\DOF q= \rho(q',0)d^\DOF q'
+\,,
+\]
+see \reffig{f-semicl-DenEvo}.
+\GT{Better picture needed}
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\SFIG{f-semicl-DenEvo}
+%var \SFIG{f-semicl-DenEvo.ps}
+{Density evolution.}{
+Density evolution of an initial surface
+$(q',p'=\partial_{q} R(q',0)$ into $(q(\zeit),p(\zeit))$
+surface time $t$ later,
+sketched in 1 dimension.
+While the number of trajectories and the phase
+space Liouville volume are
+ conserved, the density of trajectories
+projected on the $q$ coordinate varies;
+trajectories which started in $dq'$ at time zero
+end up in the interval $dq$.
+}{f-semicl-DenEvo}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+The ratio of the initial and  the final volumes can be expressed as
+\beq
+\rho(q(\zeit),\zeit)= \left|\det\frac{\partial q'}{\partial q}\right| \rho(q',0)
+\,.
+\ee{22.37a}
+%where ${\bf j}$ stands for the configuration space Jacobian
+\toSect{s-ClassDensEvol}
+%\beq
+%{\bf j}(q,q',t)=\frac{\partial q_l'}{\partial q_k}
+%\,.
+%\ee{jack}
+%See also \refrem{madelung} for a `hydrodynamical'
+%interpretation of the density equation including
+%the $\hbar$ - dependent coupling term.
+%
+As we know how to compute trajectories $(q(\zeit), p(\zeit))$, we know how to
+compute this \jacobian\ and, by \refeq{22.37a}, the density
+$\rho(q(\zeit),\zeit)$ at time $\zeit$.
+
+\PublicPrivate{}{
+\subsection{\Maslov\  index}
+\PC{
+    Start with 1\dmn\ WKB here to motivate.
+    Move more parts of the previous versions here!}
+}
+
+\subsection{Semiclassical wave function}
+\label{sec:semi-wave}
+\index{semiclassical!wave function}
+\index{wave function!semiclassical}
+Now we have all ingredients to write down the semiclassical wave function
+at time $t$. Consider first the case when our initial wave function
+can be written in terms of single-valued functions $A(q',0)$ and $R(q',0)$.
+For sufficiently short times, $R(q,t)$ will remain a single-valued function
+of $q$, and
+every $d^\DOF  q$ configuration space volume element keeps its orientation.
+The evolved wave function is in the semiclassical approximation then
+given by
+\bea
+\psi_{sc}(q,t)&=&A(q,t)e^{iR(q,t)/\hbar}=
+\sqrt{\det\frac{\partial q'}{\partial q}} \,
+   A(q',0)e^{i(R(q',0)+\HamPrincFct{q}{q'}{t}{})/\hbar}
+    \continue
+&=&
+\sqrt{\det\frac{\partial q'}{\partial q}} \, e^{i\HamPrincFct{q}{q'}{t}{}/\hbar}
+             \, \psi(q',0)
+\,.
+\nnu
+\eea
+%However,
+As the time progresses the Lagrangian manifold
+${\partial_q} R(q,t)$ can develop folds, so  for longer times
+the value of the phase $R(q,t)$ is
+%usually
+not necessarily unique;
+%instead one will
+in general more than one trajectory will connect
+points $q$ and $q'$ with different phases
+$R(q,q',t)$ accumulated along these
+paths, see \reffig{f-semicl-fold}.
+
+We thus expect in general a collection of
+different trajectories from $q'$ to $q$ which we will index by $j$,
+with different phase increments $\HamPrincFct{q}{q'}{t}{j}$.
+The hypothetical particles of the
+%probability
+density flow
+at a given configuration space point can move with different
+momenta $p={\partial_{q}}R_j(q,t)$. This is not an
+ambiguity, since in the full $(q,p)$ phase space each particle follows its
+own trajectory with a unique momentum.
+
+Whenever the Lagrangian manifold develops a fold, the density of the
+phase space trajectories in the fold projected on the configuration
+coordinates diverges.
+%
+%
+\PC{finish editing}
+As illustrated in \reffig{f-semicl-fold}, when the Lagrangian
+manifold develops a fold at $q = q_1$;
+the volume element $dq_1$ in the neigh\-bor\-hood of the
+folding point
+is proportional to $\sqrt{dq'}$ instead of $dq'$.
+The \jacobian\  $\partial q'/\partial q$
+diverges like $1/\sqrt{q_1-q(\zeit)}$ when computed along the trajectory
+going trough the folding point at $q_1$. After the folding
+the orientation of the interval $dq'$ has changed when being
+mapped into $dq_2$; in addition the function $R$, as well as its
+derivative which defines the Lagrangian manifold, becomes
+multi-valued. Distinct trajectories starting from different initial points
+$q'$ can now reach the same final point $q_2$.
+%NW: start edit
+(That is, the point $q'$ may have more than one pre-image.)
+%NW: end edit
+%
+% The presence of a fold is signaled by the divergence of an eigenvalue
+% of the \jacobian\ ${{\partial q'}/{\partial q}}$.
+The projection of a
+simple fold, or of an envelope of a family of phase space
+trajectories, is called a {\em caustic}; this expression comes
+\index{caustic}
+from the Greek word for ``capable of burning,'' evoking the luminous
+patterns that one observes swirling across the bottom of a swimming pool.
+
+The folding also changes the orientation of the pieces of the
+Lagrangian manifold
+$(q,{\partial_q} R(q,t))$ with respect to the
+initial manifold, so the eigenvalues of the \jacobian\ determinant change
+sign at each fold crossing.
+We can keep track of the signs by writing the \jacobian\ determinant as
+\[
+\left.\det\frac{\partial q'}{\partial q}\right|_j=e^{-i\pi\maslovInd_j(q,q',t)}
+\left|\det\frac{\partial q'}{\partial q}\right|_j
+\,,
+\]
+where $\maslovInd_j(q,q',t)$ counts the number of sign changes of the
+{\jacobian}
+determinant on the way from $q'$ to $q$ along the trajectory indexed with $j$,
+see \reffig{f-semicl-fold}.
+\GT{Better picture is needed}
+We shall refer to the integer $\maslovInd_j(q,q',t)$
+%is called
+as the
+{\em \maslov}
+of the trajectory.
+\index{topological!index}
+\PC{Morse index into Keller remark}
+\GT{Check topological index}
+So in general the semiclassical approximation to the wave function
+is thus a sum over possible trajectories that start
+at any inital $q'$ and end in $q$ in time $t$
+\index{WKB!wave function}
+\index{wave function!WKB}
+\beq
+\psi_{sc}(q,t)=
+\int dq' \sum_j
+\left|\det\frac{\partial q'}{\partial q}\right|_j^{1/2}e^{i\HamPrincFct{q}{q'}{t}{j}/\hbar-i\pi\maslovInd_j(q,q',t)/2}
+ \psi(q_j',0)\, ,
+\ee{scwf}
+each contribution weighted by corresponding density, phase increment and
+the \maslov\ index.
+\TB{need $|| \partial q' \partial q||$, not
+     $|| \partial p' \partial q||$
+   }
+
+That the correct \maslov\  index is obtained by simply counting
+the number of eigenvalue sign changes and taking the square root
+is not obvious - the careful argument requires that quantum
+wave functions evaluated across the folds remain single valued.
+% for details see \refref{Litt92}.
+\PC{this argument is worse than the earlier version}
+\GT{Include littlejohn reference refref{~Litt92}}
+
+\PC{draw multiple initial conditions in \reffig{f-semicl-fold}}
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\SFIG{f-semicl-fold}
+{Folding of the surface $(q,{\partial_q} R(q,t))$.}{
+Folding of the Lagrangian surface $(q,{\partial_q} R(q,t))$.
+}{f-semicl-fold}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+\section{Semiclassical propagator}
+
+\index{semiclassical!propagator}
+\index{propagator!semiclassical}
+
+We saw in \refchap{c-qmechanics} that the
+%time dependence
+evolution of an initial
+wave function
+$\psi(q,0)$ is completely determined by the propagator \refeq{diagK}.
+As $K(q,q',t)$ itself satisfies the Schr\"odinger equation \refeq{propSchEq},
+we can treat it as a wave function parameterized by the configuration point
+$q'$. In order to
+obtain a semiclassical approximation to the propagator we follow now
+%essentially
+the ideas developed in the last section. There is, however, one
+small complication: the initial condition \refeq{Kdelta} demands
+that the propagator at $t=0$ is a $\delta$-function at $q=q'$, that
+is, the amplitude is infinite at $q'$ and the phase is not well defined.
+Our hypothetical cloud of particles is thus initially localized at
+$q = q'$
+%but the particles have different
+with {\em any} initial velocity.
+%at that point.
+This is
+in contrast to the situation in the previous section where we assumed
+that the particles at a given point $q$ have well defined velocity
+(or a discrete set of velocities) given by
+$\dot{q} = \partial_p{H}(q, p)$. We will
+%in the following give
+now derive at a semiclassical expression for $K(q,q',t)$ by
+considering the
+propagator for short times first, and extrapolating from there to
+arbitrary
+times $t$.
+
+\subsection{Short time propagator}
+
+For infinitesimally short times
+$\delta t$ away from the singular point
+$t=0$ we assume that it is again possible to write the propagator
+in terms of a well defined phase and amplitude, that is
+\[K(q,q',\delta t) = A(q,q',\delta t)\,e^{\frac{i}{\hbar}R(q,q',\delta t)}\, .\]
+As all particles start at $q=q'$, $R(q,q',\delta t)$ will be of the form
+\refeq{S_along_x}, that is
+\beq R(q,q',\delta t) = p \dot{q}\,\delta t - H(q,p)\,\delta t
+\,,
+\ee{R-short}
+with $\dot{q} \approx (q - q')/\delta t$.
+For Hamiltonians of the form \refeq{classHam} we have
+$\dot{q} = p/m$, which leads to
+\[ R(q,q',\delta t) = \frac{m (q-q')^2}{2\,\delta t} - V(q)\,\delta t\, .\]
+Here $V$ can be evaluated any place along the trajectory from $q$ to
+$q'$, for example at the midway point $V((q+q')/2)$.
+Inserting this into our ansatz for the propagator we obtain
+\beq
+K_{sc}(q,q',\delta t)\approx A(q,q',\delta t)
+  e^{
+    \frac{i}{\hbar}
+    \left(\frac{m}{2\,\delta t}(q-q')^2 - V(q)\,\delta t\right)
+    }
+\,.
+\ee{shortKsc}
+For infinitesimal times we can neglect the term $V(q)\,\delta t$,
+so $K_{sc}(q,q',\delta t)$
+is a $d$-dimensional Gaussian with width $\sigma^2=i\hbar\,\delta t/m $.
+\index{Gaussian!integral, $d$-dimensional}
+This Gaussian is a finite width approximation to the
+Dirac delta function
+\index{Dirac delta}
+\beq
+\delta(z)=
+\lim_{\sigma \to 0}
+\frac{1}{\sqrt{2\pi\sigma^2}} e^{-z^2/2\sigma^2}
+%\,.
+\ee{GaussKrnl}
+if $A =(m/2\pi i \hbar \delta t)^{\DOF/2}$, with $A(q,q',\delta t)$ fixed by the
+Dirac delta function normalization condition.
+\exerbox{e:GaussDelta}
+The correctly normalized propagator for infinitesimal times
+$\delta t$ is therefore
+\beq
+K_{sc}(q,q',\delta t)\approx \left(\frac{m}{2\pi i \hbar \delta t}\right)^{\DOF/2}
+e^{\frac{i}{\hbar} \left(\frac{m(q-q')^2}{2 \delta t} \,-\, V(q)\delta t\right)}
+\, .
+\ee{shtp}
+The short time dynamics of the Lagrangian manifold $(q, \partial_q R)$
+which corresponds to the quantum propagator can now be deduced
+from \refeq{R-short}; one obtains
+\[
+ \frac{\partial R}{\partial q} = p \approx \frac{m}{\delta t} (q-q')
+\,.
+\]
+\index{propagator!short time}
+Note, that for $\delta t \to 0$, this plane is given by the condition $q = q'$,
+that is, particles start on a plane parallel to the momentum axis.
+%This is in accordance with our previous observation that
+As we have already  noted,
+all particles start at $q=q'$ but with different
+velocities for $t=0$.
+The initial surface $(q',p'=\partial_q R(q',0))$
+is mapped into the surface $(q(\zeit), p(\zeit))$ some time $t$
+later.
+The slope of the Lagrangian plane for
+a short finite time is given as
+\[
+\frac{\partial p_i}{\partial q_j}
+= - \frac{\partial^2 R}{\partial q_j \partial q'_i}
+= - \frac{\partial p'_i}{\partial q_j} = \frac{m}{\delta t} \delta_{ij}\, .
+\]
+The prefactor $(m/\delta t)^{\DOF/2}$ in \refeq{shtp} can therefore be interpreted
+as the determinant of the \jacobian\ of the transformation from final position
+coordinates $q$ to initial momentum coordinates $p'$, that is
+\beq
+K_{sc}(q,q',\delta t)=
+\frac{1}{(2\pi i\hbar)^{\DOF/2}}
+\left(\det \frac{\partial p'}{\partial q}\right)^{1/2}
+% |\det{ C}|^{1/2}
+e^{iR(q,q',\delta t)/\hbar},
+\ee{e1046}
+where
+\beq
+% C(q,q',\delta t)_{ji} = -
+         \left.
+            \frac{\partial p_i'}{\partial q_j }
+             \right|_{t,q'}
+    = % -
+        \frac{\partial^2 \HamPrincFct{q}{q'}{\delta t}{}}
+                  {\partial q_j\partial q_i'}
+\ee{Cqqt}
+The subscript
+$\left. \cdots\right|_{t,q'}$ indicates that the partial derivatives are
+to be evaluated with $t,q'$ fixed.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\SFIG{f-semicl-PrpEvo}
+{Evolution of the propagator.}{
+Evolution of the semiclassical propagator.
+The configuration which corresponds to the initial conditions of
+the propagator is a Lagrangian manifold $q=q'$, that
+is, a plane parallel to the $p$ axis. The hypothetical particles
+are thus initially all placed at $q'$ but take on all possible
+momenta $p'$. The \jacobian\ matrix $C$ \refeq{jacobian-C}
+relates an initial volume element in momentum space $dp'$
+to a final configuration space volume $dq$.
+}{f-semicl-PrpEvo}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+\PC{
+\reffig{f-semicl-PrpEvo}
+}
+The propagator in \refeq{e1046} has been obtained for short times.
+%so far, it
+It is, however, already more or less in its final form.
+We only have to evolve our short time approximation of the
+propagator according to \refeq{scwf}
+\TB{cheat! need to do a saddle point integral here}
+\[
+{\small
+K_{sc}(q'',q',t'+\delta t)=
+  \sum_j \left|\det\frac{\partial q}{\partial q''}\right|_j^{1/2}
+  e^{i\HamPrincFct{q''}{q}{t'}{j}/\hbar-i\pi\maslovInd_j(q'',q,t')/2}
+K(q,q'_j,\delta t) \, ,
+    }%end \small
+\]
+and we included here already the possibility that the phase becomes
+multi-valued, that is, that there is more than one path from
+$q'$ to $q''$. The
+\maslov\ index $\maslovInd_j = \maslovInd_j(q'',q',t)$
+%equals again
+is the number of singularities in the \jacobian\ along
+the trajectory $j$ from $q'$ to $q''$. We can write
+$K_{sc}(q'',q',t'+\delta t)$
+in closed form using the fact that
+$R(q'',q,t') + R(q,q',\delta t) = R(q'',q',t'+\delta t)$
+and the multiplicativity of \jacobian\ determinants,
+that is
+\beq
+\det \left. \frac{\partial q}{\partial q''} \right|_{t}
+\det \left. \frac{\partial p'}{\partial q}\right|_{q',\delta t}
+=
+\det \left. \frac{\partial p'}{\partial q''}\right|_{q',t'+\delta t}
+\, .
+\ee{jacobian-C}
+% \bea
+% \det\frac{\partial q}{\partial q''}\, \det C(q,q',t) &=&
+% \det \left. \frac{\partial q}{\partial q''} \right|_{t}
+% \det \left. \frac{\partial p'}{\partial q}\right|_{q',\delta t}
+% \label{jacobian-C}
+% \\
+% &=&
+% \det \left. \frac{\partial p'}{\partial q''}\right|_{q',t'+\delta t} =
+% \det C(q'',q',t'+\delta t)
+% \, .
+% \nnu
+% \eea
+
+The final form of the semiclassical
+%propagator, also called the
+or {\em Van Vleck propagator}, is thus
+%be written as
+\GT{Reference in the remarks}
+\index{propagator!Van Vleck}
+\index{Van Vleck!propagator}
+\beq
+K_{sc}(q,q',t)=\sum_j
+\frac{1}{(2\pi i\hbar)^{\DOF/2}}
+\left|
+\det \frac{\partial p'}{\partial q}
+%\det{ C_j(q,q',t)}
+\right|^{1/2}
+   e^{i R_j(q,q',t) /\hbar-i\maslovInd_j\pi/2}
+\,.
+\ee{semi-prop}
+%which is the key to
+This Van Vleck propagator is the essential ingredient of the semiclassical
+quantization to follow.
+
+The apparent simplicity of the semiclassical propagator
+is deceptive. The wave function
+is not evolved simply by multiplying by a complex number of
+magnitude $\sqrt{\det\,\partial p'/ \partial q}$
+and phase $\HamPrincFct{q}{q'}{t}{}$;
+the more difficult task in general is to find the trajectories
+connecting $q'$ and $q$ in a given time $t$.
+
+In addition, we have to treat
+the approximate propagator \refeq{semi-prop} with some care.
+Unlike the full quantum propagator,
+which
+%fulfills the property
+satisfies the group property
+\refeq{Kgroup} exactly,
+the semiclassical propagator performs this only
+approximately, that is
+\beq
+K_{sc}(q,q',t_1+t_2) \approx
+\int dq'' \, K_{sc}(q,q'',t_2) K_{sc}(q'',q',t_1)
+\,.
+\ee{KgroupSC}
+The connection can be made explicit
+%when employing
+by the stationary phase approximation,
+%which we will discuss in
+\refsect{s-statPhase}.
+%that is,
+Approximating
+the integral in \refeq{KgroupSC} by integrating only over
+regions near points $q''$ at which the phase is stationary,
+\index{stationary!phase approximation}
+leads to the stationary phase condition
+%for \refeq{KgroupSC} yields
+\beq
+\frac{\partial \HamPrincFct{q}{q''}{t_2}{}}{\partial q_i''}
++
+\frac{\partial \HamPrincFct{q''}{q'}{t_1}{}}{\partial q_i''}
+=0.
+\ee{matchMom}
+Deterministic trajectories contribute whenever the final momentum for a
+path from $q'$ to $q''$ and the initial momentum for a path from $q''$ to
+$q$ coincide.
+\PC{crosslink with \refsect{s-statPhase}}
+%Note, however, that
+Unlike the deterministic evolution of \refsect{s_aver_ev_op}, the
+semiclassical
+evolution is not an evolution by linear operator multiplication,
+but evolution supplemented by a
+stationary phase condition $p_{out} = p_{in}$ that
+matches up the deterministic momenta at each evolution step.
+\PublicPrivate{}{
+\exerbox{e-exacSemi}
+        }
+\PC{for notes: written in 1928; topological phase introduced
+    by Gutzwiller}
+
+\subsection{Free particle propagator}
+\label{free-prop}
+
+
+%As a concrete example
+To develop some intuition about the above formalism, consider the case of
+a free particle.
+For a free particle the potential  energy vanishes,
+the kinetic energy is $\frac{m}{2} {\dot{q}}^2$, and
+the Hamilton's principal function \refeq{S_along_x} is
+\beq
+\HamPrincFct{q}{q'}{t}{}  = {m (q-q')^2 \over 2 t}
+\,.
+\ee{freeHamPrFct}
+The weight
+$ \det \frac{\partial p'}{\partial q}$
+% The matrix $C(q,q',t)$
+from \refeq{Cqqt} can be evaluated explicitly,
+and the Van Vleck propagator is
+\beq
+K_{sc}(q,q',t)  = \left({m \over 2 \pi i \hbar t} \right)^{\DOF/2}
+                  e^{im (q-q')^2/2 \hbar t}
+\,,
+\ee{freeVanVleck}
+%which is
+identical to the short time propagator \refeq{shtp},
+with $V(q) = 0$.
+This case is rather exceptional: for a free particle the semiclassical
+propagator
+turns out to be the exact quantum propagator $K(q,q',t)$,
+as can be checked by substitution in the Schr\"odinger equation
+\refeq{QMHamTV}.
+\toRem{Feynman}
+The Feynman path integral formalism uses this
+fact to construct an exact quantum propagator by integrating the
+free particle propagator (with $V(q)$ treated as constant for short times)
+along all possible (not necessarily deterministic) paths from $q'$ to $q$.
+\PC{migh move this to a remark}
+\index{Feynman path integral}
+\exerbox{e-freeProp}
+\exerbox{e-MagFiProp}
+\exerbox{e-1DharmOscProp}
+
+\section{Semiclassical Green's function}
+\label{s-SemiclGreen}
+
+\begin{bartlett}{
+This pathetic argument was pawned off to thousands of unsuspecting classes
+before the fundamental role of Green's functions was recognized; it is still
+to be found in several textbooks, and Professor Neanderthal loves it.
+}
+\bauthor{
+\emph{Ten Lessons}, by Gian-Carlo Rota\rf{Rota97}
+    }
+\end{bartlett}
+
+
+\noindent
+%In the previous section,
+So far we have derived semiclassical formulas for
+the time evolution of wave functions, that is, we obtained
+approximate solutions to the time dependent Schr\"odinger equation
+\refeq{QMHam}. Even though we assumed in the calculation a
+time-independent Hamiltonian of the special form \refeq{classHam}, the
+derivation would lead to the same final result \refeq{semi-prop}
+were one to  consider more complicated or explicitly time dependent
+Hamiltonians.
+The propagator is thus important when we are interested in
+finite time quantum mechanical effects.
+% where time plays a crucial role.
+For time-independent Hamiltonians, the
+time dependence of the propagator as well as of wave functions is, however,
+essentially given in terms of the energy eigen-spectrum
+of the system, as in \refeq{wave-evo}. It is therefore
+%convenient in this case
+advantageous to switch from a time representation to an energy
+representation, that is from the propagator
+\refeq{diagK} to the energy
+dependent
+Green's function \refeq{GrnFct}.
+A semiclassical approximation of the Green's function
+$ G_{sc}(q,q',E)$
+%which will lead us finally to a semiclassical estimate of the density of
+%states \refeq{denStat},
+is given by the Laplace transform
+\refeq{GrnFct} of the Van Vleck propagator $K_{sc}(q,q',t)$:
+%that is
+\beq
+G_{sc}(q,q',E)=
+{1 \over i\hbar}
+\int_0^{\infty} dt\,
+e^{iEt/\hbar} K_{sc}(q,q',t) \, .
+%\sum_j \frac{1}{(2i\pi\hbar)^{d/2}}
+%\det{ C^j}|^{\frac{1}{2}}
+%^{\frac{i}{\hbar} R_j-\frac{i\pi}{2} \maslovInd_j}
+% {(2i\pi\hbar)^{d/2}}|\det{ C^j(q,q',t)}|^{\frac{1}{2}}e^{\frac{i}{\hbar}
+% \HamPrincFct{q}{q'}{t}{j}-\frac{i\pi}{2} \maslovInd_j(q,q',t)}.
+\ee{Green-semi}
+The expression as it stands is not very useful; in order to
+evaluate the integral, at least to the leading
+order in $\hbar$,  we need to turn to the method of stationary phase  again.
+    \PC{Add a section on Lagendre transforms here}
+
+\subsection{Stationary phase in higher dimensions}
+\label{s-statPhaseHigher}
+
+    \PC{misplaced, need only 1\dmn\ case here}
+\exerbox{e-TopPhase}
+Generalizing the method of \refsect{s-statPhase} to $d$ dimensions, consider
+stationary phase points fulfilling
+\[
+        \left.\frac{d}{dx_i}\Phi(x)\right|_{x=x_0} = 0 \quad
+    \forall i= 1,\ldots d
+\,.
+\]
+An expansion of the phase up to second order involves now
+the symmetric matrix of second derivatives of $\Phi(x)$, that is
+\[
+D_{ij}(x_0) =
+\left.\frac{\partial^2}{\partial x_i \partial x_j} \Phi(x)\right|_{x=x_0}\, .
+\]
+After choosing a suitable coordinate system which
+diagonalizes $D$, we can approximate the $d$-dimensional integral by $d$
+1-dimensional Fresnel integrals; the stationary phase estimate of
+\refeq{SdtaPhase} is then
+\beq
+I\approx \sum_{x_0}
+    \left(2\pi i /s \right)^{d/2}
+    |\det {D}(x_0)|^{-1/2}
+    A(x_0)\, e^{i s \Phi(x_0) -\frac{i\pi}{2}\maslovInd(x_0) }
+\,,
+\ee{multi-stat}
+where the sum runs over all stationary phase points $x_0$  of $\Phi(x)$
+and $ \maslovInd(x_0) $ counts the number of negative eigenvalues
+of ${D}(x_0)$.
+\exerbox{e:FT-GaussInt}
+\exerbox{e-app1}
+\exerbox{e-Sterling}
+
+The stationary phase approximation is all that is needed for the semiclassical
+approximation, with the proviso that $D$ in \refeq{multi-stat} has no zero
+eigenvalues.
+\index{stationary!phase}
+\index{zero eigenvalue}
+\index{eigenvalue!zero}
+% The zero eigenvalue case would require going beyond the
+% Gaussian saddle point approximation, which typically leads to
+% approximations of the integrals in terms of Airy functions
+% \rf{BH86}.
+% \index{Airy!function}
+% \exerbox{e-Airy}
+
+\PublicPrivate{}{
+
+\subsection{\Maslov\ index}
+\label{s-MaslovPh}
+% Predrag   18jan2004
+%   moved from \Chapter{WKB}{18jan2004}{WKB quantization}
+% Predrag   11feb2002
+%   moved this from \Chapter{reviews}
+
+How do we actually
+{\em determine} the \maslov\ index? The argument
+goes something like this:
+
+An interpretation is that as the trajectory went
+through a turning point, the $d^2 R/dq^2$ has changed sign.
+
+In $\DOF$-\dofs\ the argument is that this folding of the Lagrangian
+manifold (trajectory reversing direction) happens generically separately
+for each $(q_i,p_i)$ pair, $i=1,2,...,d$. Exceptions are classified by
+the catastrophe theory and do not concern us here and now. Hence at a
+turning point in the $i$th direction the remaining directions can be
+integrated in the Gaussian way as usual, and the $i$th one picks up
+$e^{-i\pi/2}$ phase shift; one interpretation is that the $i$th
+eigenvalue of  $d^2 R/dq_j dq_k$ has changed sign.
+
+There is another claim - that one is counting the number of times
+the neigh\-bor\-hood of the deterministic periodic trajectory twists around
+before reconnecting after one period, but I do not know how to
+make that a simple argument.
+
+%%NW: end edit
+
+        } %end \PublicPrivate{}{
+
+\subsection{Long trajectories}
+\label{sub1}
+
+When evaluating the integral \refeq{Green-semi}
+approximately we have to distinguish between two
+types of contributions: those coming from
+stationary points of the phase and those coming
+from infinitesimally short times. The first type
+of contributions can be obtained by the stationary
+phase approximation and will be treated in this
+section. The latter originate from the singular
+behavior of the propagator for $t \to 0$
+where the assumption that the amplitude changes
+slowly compared to the phase is not valid.
+The short time contributions therefore have to
+be treated separately, which we will do in
+\refsect{shdis}.
+
+The stationary phase points $t^\ast$ of the integrand in
+\refeq{Green-semi} are given by the condition
+\beq
+\frac{\partial~}{\partial t} \HamPrincFct{q}{q'}{t^\ast}{}
++E=0
+\,.
+\ee{stt}
+We recognize this condition as
+the solution of \refeq{dR/dt}, the time $t^\ast = t^\ast(q,q',E)$
+in which a particle of energy $E$ starting out in $q'$ reaches
+$q$.
+%The stationary phase method is justified if the
+%stationary phase time
+%$t^\ast$ is sufficiently large so that we can approximate
+%the time integral by
+%\beq
+%\int_0^{\infty} dt \approx \int_{-\infty}^{\infty} dt
+%\,.
+%\ee{TimeIntSed}
+Taking into account the
+second derivative of the phase evaluated at the stationary
+phase point,
+\[
+\HamPrincFct{q}{q'}{t}{}+Et =
+\HamPrincFct{q}{q'}{t^\ast}{} +Et^\ast +
+{1 \over 2} (t-{t^\ast})^2 {\partial^2~ \over \partial t^2}
+\HamPrincFct{q}{q'}{t^\ast}{} + \cdots
+\]
+the stationary phase approximation of the integral corresponding
+to a deterministic trajectory $j$ in the Van Vleck propagator sum
+\refeq{semi-prop}
+yields
+    \PC{FML? The $C_j$'s are back?}
+\beq
+G_{j}(q,q',E)  =
+{ 1 \over i\hbar(2i\pi\hbar)^{(\DOF-1)/2} }
+\left| {
+\det C_j
+\left(\frac{\partial^2 R_j}{\partial t^2}\right)^{-1}
+       } \right|^{1/2}
+  e^{\frac{i}{\hbar} S_j-\frac{i\pi}{2}\maslovInd_j}
+% \left| {
+% \det C^j(q,q',t^\ast)
+%   \over
+% \frac{\partial^2~}{\partial t^2} \HamPrincFct{q}{q'}{t^\ast}{j}
+%        } \right|^{1/2}
+% {
+%   e^{\frac{i}{\hbar} S_j(q,q',E)-\frac{i\pi}{2}\maslovInd_j(q,q',E)}
+% \over
+%   i\hbar(2i\pi\hbar)^{(d-1)/2}
+% }
+\,,
+\ee{gtrsc}
+where $ \maslovInd_j = \maslovInd_j(q,q',E)$ now includes a possible additional
+phase arising from the time stationary phase integration
+\refeq{FresnelInt},
+and $C_j=C_j(q,q',t^\ast)$, $R_j=\HamPrincFct{q}{q'}{t^\ast}{j}$ are
+evaluated at the transit time $t^\ast$.
+We  re-express
+%also write
+the phase in terms of the energy dependent
+{action}\index{action} \refeq{action1}
+\beq
+S(q,q',E)=\HamPrincFct{q}{q'}{t^\ast}{} + Et^\ast
+\,,\qquad \mbox{with} \quad t^\ast = t^\ast(q,q',E)
+\,,
+\ee{legend}
+the Legendre transform of Hamilton's principal
+function. Note that the partial derivative of the action
+\refeq{legend} with respect to $q_i$
+\[
+\frac{\partial S(q,q',E)}{\partial q_i}=
+\frac{\partial \HamPrincFct{q}{q'}{t^\ast}{}}{\partial q_i}
++\left(
+  \frac{\partial \HamPrincFct{q}{q'}{t}{}}{\partial t^\ast} +E
+ \right) \frac{\partial t}{\partial q_i}.
+\]
+is equal to
+\beq
+\frac{\partial S(q,q',E)}{\partial q_i}=
+\frac{\partial \HamPrincFct{q}{q'}{t^\ast}{}}{\partial q_i},
+\ee{Sq}
+due to the stationary phase condition \refeq{stt},
+so the definition of momentum as a partial derivative
+with respect to $q$ remains unaltered by the Legendre transform
+from time to energy domain.
+
+\exerbox{e-actHarmOsc}
+Next we will simplify the amplitude term in \refeq{gtrsc} and
+rewrite it as an explicit function of the energy.
+%Let us therefore
+Consider the [$(\DOF+1)\!\times\!(\DOF+1)$] matrix
+\beq
+D(q,q',E) =
+\begin{bmatrix}
+\frac{\partial^2 S}{\partial q' \partial q}&
+\frac{\partial^2 S}{\partial q' \partial E} \cr
+\frac{\partial^2 S}{\partial q\partial E}&
+\frac{\partial^2 S}{\partial E^2 } \cr
+\end{bmatrix}
+=
+\left[
+\begin{array}{cc}
+- \frac{\partial p'}{\partial q }&
+- \frac{\partial p'}{\partial E}\\
+~\frac{\partial t}{\partial q}&
+\frac{\partial t}{\partial E }\\
+\end{array}
+\right]
+\,,
+\ee{Dmatr}
+where $S = S(q,q',E)$ and we used \refeqs{sol}{dS/dE}
+here to obtain the left hand side of \refeq{Dmatr}.
+The minus signs follow from the definition
+of \refeq{action}, which implies that that $S( q, q',E) = - S( q', q,E)$.
+Note that $D$ is nothing but the \jacobian\ matrix of the
+coordinate transformation $(q,E) \to (p',t)$ for fixed $q'$.
+We can therefore use the multiplication rules of determinants of
+\jacobian s, which are just ratios of volume elements, to obtain
+    \PC{$C$ is back?}
+\PublicPrivate{}{ \exerbox{e-Identity} }
+\bea
+\det D
+    &=&
+(-1)^{\DOF+1}
+\left(\det\frac{\partial (p',t)}{\partial (q,E) } \right)_{q'}
+    =
+(-1)^{\DOF+1}
+\left(\det
+     \frac{\partial (p',t)}{\partial (q,t) }
+     \frac{\partial (q,t)}{\partial (q,E) }
+     \right)_{q'}
+    \continue
+    &=&
+(-1)^{\DOF+1}
+\left(\det
+     \frac{\partial p'}{\partial q }
+     \right)_{t,q'}
+\left(\det
+     \frac{\partial t}{\partial E }
+     \right)_{q',q}
+     = \det C \left(\frac{\partial^2 R}{\partial t^2}\right)^{-1}
+\,.
+\nnu
+\eea
+We use here the notation $\left(\det . \right)_{q',t}$ for a
+{\jacobian}
+determinant with partial derivatives evaluated at $t,q'$ fixed, and likewise
+for other subscripts.
+Using the relation \refeq{d2R/dt2} which relates the term
+$\frac{\partial t}{\partial E }$ to $\partial^2_t R$ we can write the
+determinant of $D$ as a product of the Van Vleck determinant \refeq{Cqqt}
+and the amplitude factor arising from the stationary phase approximation.
+The amplitude in \refeq{gtrsc} can thus be interpreted as the determinant
+of a \jacobian\ of a coordinate transformation which includes time and energy
+as independent coordinates. This causes the increase in the dimensionality
+of the matrix $D$ relative to the Van Vleck determinant \refeq{Cqqt}.
+
+We can now write down the semiclassical approximation of the contribution
+of the $j$th trajectory to the Green's function \refeq{gtrsc} in
+explicitly energy dependent form:
+    \PC{what's $D_j$?}
+\beq
+G_j(q,q',E)  =
+        % &=& G_0^{+} +
+{ 1
+\over
+    i\hbar(2i\pi\hbar)^{(\DOF-1)/2}
+}
+\left| \det D_j
+        \right|^{1/2}
+  e^{\frac{i}{\hbar} S_j-\frac{i\pi}{2}\maslovInd_j}
+% {
+% \left| \det D^j(q,q',E)
+%         \right|^{1/2}
+% \over
+%   i\hbar(2i\pi\hbar)^{(d-1)/2}
+% }
+%   e^{\frac{i}{\hbar} S(q,q',E)-\frac{i\pi}{2}\maslovInd_j(q,q',E)}
+\,.
+\ee{gtrsc1}
+However, this is still not the most convenient form of the
+Green's function.
+
+The trajectory contributing to $G_j(q,q',E)$ is constrained to
+a given energy $E$, and will therefore be on a phase space
+manifold of constant energy, that is $H(q,p) = E$. Writing this
+condition as a partial differential equation for $S(q,q',E)$,
+that is \[ H(q,\frac{\partial S}{\partial q}) = E\, ,\]
+one obtains
+\bea
+{\partial ~ \over \partial q_i'} H(q,p)
+    &= 0 =&
+{\partial H \over \partial p_j}
+{\partial p_j \over \partial q_i'}
+    =
+\dot{q}_j {\partial^2 S \over  \partial q_j \partial q_i'}
+    \continue
+{\partial ~ \over \partial q_i} H(q',p')
+    &=0=&
+{\partial^2 S \over  \partial q_i \partial q_j'} \dot{q}_j'\,,
+\label{zeroSmode}
+\eea
+that is the sub-matrix ${\partial^2 S / \partial q_i \partial q_j'}$
+has (left- and right-) eigen\-vectors corresponding to an eigenvalue 0.
+Rotate the local coordinate system at the either end of
+the trajectory
+\[
+(q_1, q_2, q_3, \cdots, q_d)
+\to
+(q_{\para}, q_{\perp 1}, q_{\perp 2}, \cdots, q_{\perp (\DOF-1)})
+\]
+so that
+one axis points along the trajectory and all others
+are perpendicular to it
+\index{longitudinal!coordinate}
+\index{coordinate!longitudinal}
+\[
+(\dot{q_1}, \dot{q_2}, \dot{q_3}, \cdots, \dot{q_d})
+\to
+(\dot{q}, 0, 0, \cdots, 0)
+\,.
+\]
+With such local coordinate systems at both ends,
+with the longitudinal coordinate axis
+$q_{\para}$ pointing along the velocity vector
+of magnitude ${\dot{q}}$,
+the  {\stabmat} of $S(q,q',E)$ has a column and a
+row of zeros as \refeq{zeroSmode} takes form
+\[
+\dot{q} {\partial^2 S \over  \partial q_{\para} \partial q_i'}
+    =
+{\partial^2 S \over  \partial q_i \partial q_{\para}'} \dot{q}'
+        =0
+\,.
+\]
+The initial and final velocities are non-vanishing except for
+points $|\dot{q}| = 0$. These are the turning points (where
+all energy is potential), and we assume that neither
+$q$ nor $q'$ is a turning point (in our application - periodic
+orbits - we can always chose $q=q'$ not a turning point).
+In the local coordinate system with
+one axis along the trajectory and all other perpendicular to
+it, the determinant of \refeq{Dmatr} is of the form
+\beq
+\det D(q,q',E) = (-1)^{\DOF+1}
+\det\left(
+\begin{array}{ccc}
+0 & 0 & \frac{\partial^2 S}{\partial E \partial q_{\para}'}\\
+0 & \frac{\partial^2 ~S}{\partial q_{\perp} \partial q_{\perp}'}& * \\
+\frac{\partial^2 S}{\partial q_{\para}\partial E} & * & * \\
+\end{array}
+\right)
+\,.
+\ee{DmatLongi}
+The corner entries can be evaluated using \refeq{dS/dE}
+\[
+\frac{\partial^2 S}{\partial q_{\para}\partial E}
+  = \frac{\partial ~}{\partial q_{\para}} t
+  = {1 \over \dot{q}}
+\,,\qquad
+\frac{\partial^2 S}{\partial E\partial q_{\para}'}
+  = {1 \over \dot{q}'}
+\,.
+\]
+As the $q_{\para}$ axis points along the velocity direction,
+velocities
+$\dot{q}$,
+$\dot{q}'$ are by construction almost always positive
+non-vanishing numbers.
+In this way the determinant of the
+[$(\DOF+1)\!\times\!(\DOF+1)$] dimensional  matrix
+~$D(q,q',E)$ can be reduced to the determinant
+of a [$(\DOF-1)\!\times\!(\DOF-1)$] dimensional
+{\em transverse} matrix $D_{\perp}(q,q',E)$
+\index{transverse stability}
+\bea
+\det D(q,q',E) &=& { 1 \over \dot{q} \dot{q}'} \, \det D_{\perp}(q,q',E)
+\continue
+D_{\perp}(q,q',E)_{ik} &=& -
+        \frac{\partial^2 S(q,q',E)}
+                     {\partial q_{\perp i} \partial q_{\perp k}'}
+\,.
+\label{Dtrans}
+\eea
+Putting everything together we obtain the $j$th trajectory contribution
+to the {semiclassical Green's function}
+\index{Green's function!semiclassical}
+\exerbox{e-GreenHarmOsc}
+\beq
+G_j(q,q',E)=
+\frac{1}{i\hbar(2\pi i \hbar)^{(\DOF-1)/2} }
+\frac{1}{\left| \dot{q} \dot{q}' \right|^{1/2} }
+    \left|{ \det D_{\perp}^j }\right|^{1/2}
+e^{\frac{i}{\hbar}S_j-\frac{i\pi}{2}\maslovInd_j},
+%         \det{ D_{\perp j}(q,q',E) } \over \dot{q} \dot{q}'
+%              }\right|^{1/2}
+%e^{\frac{i}{\hbar}S_j(q,q',E)-\frac{i\pi}{2}\maslovInd_j(q,q',E)},
+\ee{e1074}
+where the \maslov\   index $ \maslovInd_j = \maslovInd_j(q,q',E)$
+now counts the number
+of changes of sign of $\det D_{\perp}^j$
+along the trajectory $j$
+which connects $q'$ to $q$ at energy $E$.
+
+The endpoint velocities
+$\dot{q}$, $\dot{q}'$ also depend on $(q,q',E)$ and the trajectory $j$.
+% and we introduced the notation
+% \[
+%  D_{\perp j}(q,q',E)_{ik} =-
+% \frac{\partial^2 S_j(q,q',E)}{\partial q_{\perp i}\partial q_{\perp k}'}
+% \,.
+% \]
+\TB{omit this: ``
+While in the case of the propagator the initial
+momentum variations $\delta p'$ are unrestricted, for the Green's function
+the $(\delta q',\delta p')$ variations are restricted to the constant
+energy shell; the appearance of the $1/ \dot{q} \dot{q}'$
+weights in the Green's function
+can be traced to this constraint.
+   }
+
+\index{Green's function!trace!long orbits}
+
+
+\subsection{Short trajectories}
+\label{shdis}
+
+\index{Green's function!short distance}
+
+The stationary phase method cannot be used when $t^\ast$ is small,
+both because we cannot extend the integration in \refeq{FresnelInt}
+to $-\infty$, and because the
+amplitude of $K(q,q',t)$ is divergent.
+% We have to treat these orbits separately.
+% Since the most important contribution
+In this case we have to evaluate the integral involving
+the short time form of the exact quantum mechanical propagator
+\refeq{shtp}
+\index{propagator!short time}
+\beq
+G_{0}(q,q',E)\defeq \frac{1}{i\hbar}\int_0^{\infty}dt\left(\frac{m}{2\pi i \hbar t}\right)^{\DOF/2}e^{\frac{i}{\hbar}
+(\frac{m(q-q')^2}{2t}-V(q)t+Et)}
+\,.
+\ee{22.65a}
+
+%\PublicPrivate{}{
+\PC{handwritten insert "A" here}
+By introducing a dimensionless variable
+$
+\tau =t {\sqrt{2m(E-V(q))}}/{m|q-q'|},
+$
+\PC{simplify $\hbar k(q)= \sqrt{2m (E-V(q))}$}
+the integral can be rewritten as
+\[
+G_{0}(q,q',E)\defeq \frac{m}{i\hbar^2 (2\pi i)^{\DOF/2}}\left(\frac{\sqrt{2m(E-V)}}{\hbar|q-q'|}\right)^{\frac{\DOF}{2}-1}
+\int_0^{\infty} \frac{d\tau}{\tau^{\DOF/2}}e^{\frac{i}{2\hbar}S_0(q,q',E)
+(\tau+1/\tau)},
+\]
+where
+$
+S_0(q,q',E)=\sqrt{2m(E-V)}|q-q'|
+$
+is the short distance form of the action.
+Using the integral representation of the Hankel function of first kind
+\[
+H^+_\nu(z)=-\frac{i}{\pi}e^{-i\nu\pi/2}\int_0^{\infty}
+e^{\frac{1}{2}iz(\tau+1/\tau)}\tau^{-\nu-1}d\tau
+\]
+\index{Hankel!function}
+we can write the short distance form of the Green's function as
+\index{Green's function!short distance}
+\beq
+G_{0}(q,q',E)\approx-\frac{i m}{2\hbar^2}\left(\frac{\sqrt{2m(E-V)}}{2\pi\hbar|q-q'|}\right)^{\frac{\DOF-2}{2}}
+H^+_{\frac{\DOF-2}{2}}(S_0(q,q',E)/\hbar)
+\,.
+\ee{g0}
+%There is nothing scary about the
+Hankel functions
+are standard,
+% - it is merely a
+% useful observation, as for special functions
+and their short wavelength
+asymptotics
+is described in standard reference books.
+%(see for example \refref{AbrSteg}).
+The short distance Green's function approximation is valid
+when $S_0(q,q',E)\leq \hbar$.
+% For larger values this expression crosses over to the stationary phase expression.
+% limited only by the validity of the crude approximation
+% we made in \refeq{e1047}.
+
+%   } %end \PublicPrivate{}{
+
+\Resume
+
+The aim of the semiclassical or short-wavelength methods is
+to approximate a solution of the Schr\"odinger equation
+with a semiclassical wave function
+\[
+\psi_{sc}(q,t) = \sum_j A_j(q,t) e^{iR_j(q,t)/\hbar}
+\,,
+\]
+accurate to the leading order in $\hbar$.
+Here the sum is over all deterministic trajectories that connect
+the initial point $q'$ to the final point $q$ in time $t$.
+``Semi--'' refers to  $\hbar$, the quantum unit of phase in the
+exponent. The quantum mechanics enters only through this atomic
+scale, in units of which the variation of the phase
+across the potential is assumed to be large.
+``--classical'' refers to
+the rest - both the amplitudes $A_j(q,t)$ and the phases
+$R_j(q,t)$ - which are determined by the classical Hamilton-Jacobi
+equations.
+\index{Hamilton!-Jacobi equation}
+
+In the semiclassical approximation the quantum time evolution
+operator is given by the  {\em semiclassical propagator}
+\[
+K_{sc}(q,q',t)=
+    \frac{1}{(2\pi i\hbar)^{\DOF/2}}
+    \sum_j
+    \left|\det{\partial p'\over \partial q}\right|_j^{1/2}
+    e^{{i \over \hbar}R_j-{i\pi\over 2} \maslovInd_j}
+\,,
+\]
+where the \maslov\ index
+$\maslovInd_j(q,q',t)$ counts the number of the direction
+reversal along the $j$th deterministic trajectory that connects
+$q' \to q$  in time $t$.
+Until very recently it was not possible to resolve quantum evolution
+on quantum time scales (such as one revolution of electron around a
+nucleus) - physical measurements are almost always done at time scales
+asymptotically large compared to the intrinsic quantum time scale.
+Formally this information is extracted by means of a
+Laplace transform of the propagator
+which yields the energy dependent
+{\em semiclassical Green's function}
+\index{Green's function!semiclassical}
+\index{semiclassical!Green's function}
+\index{Laplace!transform}
+\bea
+G_{sc}(q,q',E) &=& G_{0}(q,q',E) + \sum_j G_{j}(q,q',E)
+    \continue
+G_{j}(q,q',E)  &=&
+        \frac{1}{i\hbar(2\pi i\hbar)^{{(\DOF-1) \over 2}}}
+{
+    \left|
+        {1 \over \dot{q} \dot{q}' }
+        \det\frac{\partial p_\perp'}{\partial q_\perp}
+        \right|_j^{1/2}
+}
+e^{\frac{i}{\hbar}S_j-\frac{i\pi}{2}\maslovInd_j}
+\label{semiclGreen}
+\eea
+where $G_{0}(q,q',E)$ is the contribution of short trajectories
+with $S_0(q,q',E)\leq \hbar$, while the sum is over the
+contributions of long trajectories
+\refeq{e1074} going from $q'$ to $q$ with fixed energy $E$,
+with $S_j(q,q',E) \gg \hbar$.
+
+  \ResumeEnd
+
+  \Remarks
+
+\remark{Limit $\hbar \to 0$.}
+{The semiclassical limit ``$\hbar\to 0$'' discussed in \refsect{s:HamJac} is a
+shorthand notation for the limit in which typical quantities like the actions
+$R$ or $S$ in semiclassical expressions for the propagator or the Green's
+function become large compared to $\hbar$. In the world that we live in the
+quantity $\hbar$ is a fixed physical constant whose
+\HREF{https://physics.nist.gov/cgi-bin/cuu/Value?thbar|search_for=hbar} {value}
+is $1.054 571 800 \; 10^{-34}$ Js. \label{hbarzero}
+} %end \remark{hbarzero}
+
+\remark{Madelung's fluid dynamics.}{
+Already Schr\"odinger\rf{Schroed26-I,Schroed26-II,Schroed26-III,Schroed26-IV} noted that
+\[
+\rho = \rho(q,t) := A^2 = \psi^\ast\psi
+\]
+plays the role of a density,
+and that the gradient of $R$ may be interpreted as a local
+semiclassical
+momentum, as the momentum density is
+\[
+\psi(q,t)^\ast(-i \hbar {\partial ~ \over \partial q}) \psi(q,t)\,=\,
+-i \hbar A{\partial A \over \partial q}
++\rho {\partial R \over \partial q}
+\,.
+\]
+A very different interpretation of \refeqs{ReSchr}{ImSchr}
+has been given by Madelung\rf{Madelung27},
+and then built upon  by Bohm\rf{Bohm52}
+and others\rf{Schroed26-I,Schroed26-II,Schroed26-III,Schroed26-IV,Holland93}.
+% keeping
+% the $\hbar$-depend term, eqs.\ \refeqs{ReSchr}{ImSchr} can be written
+% in a form which resembles the Euler equations in fluid mechanics with an
+% $\hbar$-dependent stress tensor.
+% see \refrem{madelung}.
+%This line of
+%thought did, however, not prove very useful so far and we continue with
+%the approximation \refeq{ham_jac}.
+%The differential equations \refeqs{ReSchr}{ImSchr} for the phases
+%$R$ and amplitudes $A$ have an interesting interpretation first
+%given by Madelung\rf{Madelung27}.
+Keeping the $\hbar$ dependent term in \refeq{ReSchr},
+the ordinary differential equations driving the flow
+\refeq{Ham_eqs} have to be altered;
+if the Hamiltonian can be written as kinetic plus
+potential term $V(q)$ as in \refeq{classHam},
+the $\hbar^2$ term modifies the
+$p$ equation of motion as
+\beq
+% \dot { q_i} &=& {p_i \over m}
+% \,,\qquad
+\dot {p_i} = - {\partial \over \partial q_i}
+\left(V(q) + Q(q,t)\right)
+\,,
+\label{22a}
+\eeq
+where, for the example at hand,
+\beq
+Q(q,t) = -
+{\hbar^2\over 2m}{ 1 \over \sqrt{\rho}}
+{\partial^2 \over \partial q^2} \sqrt{\rho}
+\label{QuantPoten}
+\eeq
+\index{quantum!potential}
+interpreted by Bohm\rf{Bohm52} as the ``quantum potential.''
+Madelung observed that
+Hamilton's equation for the momentum \refeq{22a}
+can be rewritten as
+\beq
+{\partial v_i \over \partial t} +
+    \left(v \cdot {\partial~ \over \partial q}\right) v_i
+= - {1 \over m} {\partial V \over \partial q_i}
+  - {1 \over m \rho} {\partial ~ \over \partial q_j} \sigma_{ij}
+\,,
+\ee{Mad_hydr}
+where
+$
+\sigma_{ij} =  {\hbar^2 \rho \over 4 m}
+              {\partial^2 \ln \rho \over \partial q_i \partial q_j}
+$
+is the `pressure' stress tensor, $v_i = p_i/m$, and $\rho = A^2$ as
+defined\rf{Schroed26-I,Schroed26-II,Schroed26-III,Schroed26-IV} in
+\refsect{s-DensEvol}.
+% \rf{Holland93},
+We recall that the Eulerian
+$ {\partial \over \partial t}
+   + {\partial q_i \over \partial t}  {\partial \over \partial q_i}
+$
+is the ordinary derivative of Lagrangian mechanics, that is
+$
+{d \over dt}
+$
+.
+\index{hydrodynamical!interpretation of QM}
+For comparison, the Euler equation for
+classical hydrodynamics is
+\[
+{\partial v_i \over \partial t} +
+    \left(v \cdot {\partial~ \over \partial q}\right) v_i
+= - {1 \over m} {\partial V \over \partial q_i}
+  - {1 \over m \rho} {\partial ~ \over \partial q_j} (p \delta_{ij})
+\,,
+\]
+where $p\delta_{ij}$ is the pressure tensor.
+
+The deterministic dynamics corresponding to quantum evolution is thus
+that of an ``hypothetical fluid'' experiencing $\hbar$ and $\rho$
+dependent
+stresses.  The ``hydrodynamic'' interpretation of quantum mechanics has,
+however, not been very fruitful in practice.
+%\GT{Bohr references}
+\label{madelung}
+} %end \remark{madelung}{
+
+
+\PublicPrivate{}{
+\remark{Lagrangian manifolds.}{
+Hamilton's equations of motion map
+a  Lagrangian manifold into a  Lagrangian manifold time $t$ later.
+This fact is called the \Poincare-Cartan theorem.
+\GT{Reference here}
+\index{Poincar\'e-Cartan theorem}
+V.~P.~Maslov\rf{maslov72}
+derived the \maslov\ index by the Lagrangian manifold technique
+in 1965-1967, apparently unaware at the time of
+Keller's work.
+V.I.~Arnol'd knew Keller's papers, but
+when he showed
+%\rf{Arnold67maslov}
+that there exist a connection between
+the Morse index
+\index{Morse index}
+\index{index!Morse}
+and the \maslov\ index
+in his 1967 article\rf{Arnold67maslov}, the Lagrangian
+manifold formalism was more to his taste, and he chose to
+name the index after Maslov. The name ``Maslov index'' stuck.
+\toAppe{s-sources}
+} %\remark{Lagrangian manifolds}{
+    } %end \PublicPrivate{}{
+
+
+\remark{Path integrals.}{
+The semiclassical propagator \refeq{semi-prop} can also be derived from
+Feynman's path integral formalism. Dirac was the first to
+discover that in the short-time limit the quantum propagator
+\refeq{freeVanVleck} is exact. Feynman noted in 1946 that
+one can construct the exact propagator of the quantum Schr\"odinger equation
+by formally summing over all possible
+(and emphatically not deterministic) paths from
+$q'$ to $q$%
+\index{Dirac path integral}
+\index{Feynman path integral}
+\PublicPrivate{.}{,
+\ie,
+\beq
+\mbox{\em Feynman path integral here}
+\,.
+\ee{Fyn-path}
+        }% end \PublicPrivate{
+Gutzwiller started from the path integral to rederive Van Vleck's
+semiclassical expression for the propagator; Van Vleck's original derivation
+is very much in the spirit of what has presented in this chapter.
+He did, however, not consider the possibility of the formation of caustics
+or folds of Lagrangian manifolds and thus did not include the
+\maslov\ phases
+in his semiclassical expression for the propagator.
+Some 40 years later Gutzwiller\rf{gutzwiller67}
+added the topological indices when deriving
+the semiclassical propagator from Feynman's path integral by stationary phase
+conditions.
+\GT{Could add some blah-blah about Morse,
+Keller and Maslov here; I would have to read
+that up, though. Bummer.}
+\label{Feynman}
+\index{Gutzwiller!path integral}
+    } %end \remark{Path integrals.}
+
+\PublicPrivate{}{
+
+\remark{Method of characteristics.}{Perhaps the credit for the method should
+go to Monge, the inventor of the method of characteristics;
+see for ex. chapter 22.7 of  Kline\rf{Kline72}.
+} % end\remark{Monge.}{
+%
+\remark{An Irish tragedy.}{
+For a more jaundiced view of young Hamilton, consult
+Bell's {\em Men of Mathematics},
+chapter 19\rf{Bell37}.
+} % end\remark{An Irish Tragedy}{
+
+%
+\remark{What does this mean?}{
+The $\hbar^2$ term in \refeq{22a} is called the
+`quantum potential' by Bohm\rf{Bohm52},
+`enthalpy' by Spiegel\rf{speccolo}, by fluid dynamics analogy,
+ %%% PC 2017-11-03 wild guess at such article
+or `quantum pressure' by Feynman\rf{Feynman_sp}.
+While Schr\"odinger in his 21 june 1926 paper
+noted that $\rho$ satisfies the continuity equation, it was
+Born who (in a footnote of his 24 june 1926 paper) identified  $\rho$
+as the probability density.
+Interpretations of quantum mechanics bifurcate here;
+keeping the $\hbar$ term in the potential \refeq{Re(Schr)}
+leads to the Madelung/de Broglie/Bohm
+`pilot wave' theory. Shifting the $\hbar$ term
+into the continuity equation \refeq{(3)}
+leads to Nelson's `stochastic quantum mechanics.'
+\PC{refernce to Nelson?}
+Those bereft of gift for philosophy can follow the path
+we take here--we simply work the stuff out, first
+the quasiclassics, then the $\hbar$
+and the tunneling and/or creeping corrections, without attempting
+to interpret quantum mechanics.
+} %\remark{What does this mean?}{
+
+\remark{More general Hamiltonians.}{
+GT: {Maybe remark here on non kinetic+potential Hamiltonians?}
+\label{r:genHamiltonians}
+    }%end \remark{More general Hamiltonians.}
+
+\remark{Catastrophe theory.}{
+In more
+exceptional cases when several eigenvalues diverge simultaneously one
+encounters higher order caustics, whose classification is the subject
+of {\em catastrophe theory}, see for example refref{~??} for details.
+\index{catastrophe theory}
+\label{r:CatastrTheo}
+    } %end \remark{Catastrophe theory.}{
+
+\remark{Where does the symplectic structure come from?}{
+The Hamiltonian or
+symplectic structure of the equations describing the most
+probable path was not present in the original deterministic
+equation $\dot{x}=v(x)$. It is a property of the approximation
+we made. Instead of $x$ and $p$,  one can introduce other canonical
+coordinates via a canonical transformation. But then their
+`quantization' will not reproduce the Fokker-Planck equation.
+We get the  Fokker-Planck equation only if the system is quantized
+in Cartesian coordinates. We can say that the symplectic symmetry
+is present only on the first level of the approximation. Thinking
+about the correspondence between deterministic and quantum
+mechanics, we see that the Hamilton equations of motion are
+the first approximation of quantum mechanics. However, there is
+no way to quantize systems in general canonical coordinates.
+In this line of thought,
+the symplectic structure is not a deep symmetry of nature,
+but an artifact of a semiclassical approximation to
+quantum dynamics.
+~~(G\'abor Vattay)
+\label{r:Vattayismo}
+	}% end \remark{Where does the symplectic structure
+
+} %end \PublicPrivate{}{
+
+\remark{Applications of the semiclassical Green's function.}{
+\index{Green's function!semiclassical}
+The semiclassical Green's function is the starting point of the
+semiclassical approximation in many applications. The generic
+semiclassical strategy is to express physical quantities (for
+example scattering amplitudes and cross section in scattering
+theory, oscillator strength in spectroscopy, and conductance in
+mesoscopic physics) in terms of the exact Green's function and
+then replace it with the semiclassical formula.
+    }
+
+\remark{The quasiclassical approximation}{
+The {\em quasiclassical} approximation was introduced by Maslov\rf{Maslov81}.
+    \PC{unsure about Maslov \refref{Maslov81}, \refref{Arnold67maslov}}
+The term `quasiclassical' is more appropriate than semiclassical since
+the Maslov type description leads to a pure deterministic
+\evOper\ in a natural way.
+Following mostly \refref{Arnold67maslov}, we give  a summary of the
+quasiclassical approximation, which was worked out by Maslov\rf{Maslov81}
+in this form.
+%This approximation was used earlier by Liouville, Green, Stokes,
+%Rayleigh and others.
+One additional advantage of this description
+is that the wave function evolves along one single deterministic trajectory
+\PC{add more about Tomsovich, Heller}
+and we do not have to compute sums over increasing numbers of deterministic
+trajectories as in computations
+involving Van Vleck formula\rf{HelTomSep92}.
+} %\remark{The quasiclassical approximation}{
+
+\RemarksEnd
+
+    \printbibliography[heading=subbibintoc,title={References}]
+%old \input{refs/refsVanVleck}
+
+\newpage % temporary, fix not having it!
+  \input{Problems/exerVanVleck}
+
+\ChapterEnd

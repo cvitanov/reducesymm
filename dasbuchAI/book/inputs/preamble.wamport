@@ -1,0 +1,203 @@
+%%%%%%%%%%%%%%%%%%%%% Predrag's additions %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   Predrag         Mar 15 2003
+%
+
+\documentclass[letter,portrait,dvips]{seminar}
+%\documentclass[letter,portrait,dvips,fleqn]{seminar}
+%\documentclass[a4,portrait,dvips]{seminar}
+%\documentclass[a4,landscape,dvips]{seminar}
+\usepackage{epsfig,pstricks,semcolor,pst-node,latexsym,lrart44}
+\usepackage{jcolors}
+%\usepackage{times}
+%\usepackage{beton,euler}
+\usepackage{amssymb,amsbsy}
+%\usepackage[standard-baselineskips]{beton}
+%\usepackage{euler}%\input{euler.add}
+%\usepackage[mathbf,text-hat-accent]{euler}
+\usepackage{array}  %% extends 'array', 'tabular' environments 
+                    %% used by '\lrshadowarr'.
+%\usepackage{showkeys}
+%\usepackage{times,mathptm} %% PS mathematics
+
+%%%%%%%%%%%%%%%%%%%%% Predrag's additions %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{ifthen}             %% used for boolean logic commands
+\usepackage{graphicx}
+%\usepackage[dvips]{color}      %% dvips allows for colors
+\usepackage{rotating}           %% for sidewaystables -- AJ
+\usepackage{calc}               %% for btrackAl       -- AJ
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\makeatletter
+%\let\@texttopORI=\@texttop
+%\def\@textbottom{AAAAAAAAAAAA\setcounter{equation}{0}}
+%\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%            MATHEMATIC   LAYOUT               %%%%%%%%%%%%%%%%%%%
+\def\MATHLAYOUT{\abovedisplayskip=6pt plus 2pt minus 1pt  
+%\abovedisplayshortskip=2pt plus 2pt 
+\abovedisplayshortskip=3pt plus 2pt 
+%\belowdisplayskip=6pt plus 2pt minus 1pt
+\belowdisplayskip=6pt plus 2pt minus 1pt
+%\belowdisplayshortskip=2pt plus 2pt 
+\belowdisplayshortskip=5pt plus 2pt 
+\jot=6pt
+\def\arraystretch{1.5}   %% inter-line space factor in 'array'
+%\def\arraystretch{2.0}   %% inter-line space factor in 'array'
+%%%%%%%%%%%%%%%
+\topsep=0mm \parskip=0mm \partopsep=0pt \parsep=0mm  % for lists
+\psset{unit=\semcm}
+}  %% END \def\MATHLAYOUT
+%%%%%%%%%%
+\makeatletter
+\def\@eqnnum{\BG\protect\blue(\theequation)\EG}
+%%'\@eqnnum' actually produce equations
+%%numbering 
+\makeatother
+%%%%%%%
+\def\theequation{\BG\normalfont%
+\protect\blue\arabic{slide}.\arabic{equation}%
+\EG}
+%%%%%%%%%%
+%\def\theequation{\begingroup%
+%\protect\green\arabic{slide}\protect\textbf{.}\arabic{equation}%
+%\endgroup}
+%\def\theequation{\arabic{equation}}
+
+
+\def\Re{\mathcal{R}\mathit{e}}
+\def\Im{\mathcal{I}\mathit{m}}
+%\def\Tr{\mathcal{T}\mathit{r}}
+%\def\Tr{\mathbf{Tr}}
+
+\def\partialLR{\stackrel{\leftrightarrow}{\partial}\!\!\!}
+
+
+
+%%%%    END defining  MATHEMATIC   LAYOUT  
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%         SLIDES  LAYOUT                %%%%%%%%%%%%%%
+%\slideframe{Oval}
+\slideframesep=0.5cm  % distance between slide and its frame. 
+                      % 'cm' are  here absolute units (magnification has
+                      % no influence)
+\slideframewidth=1bp
+\slideframe{scplain}
+\slidesmag{2}
+%\portraitonly
+%\landscapeonly
+\centerslidesfalse 
+%\centerslidestrue
+\raggedslides[2em]   % the maximal distance between the right corner of
+                     % the text and the right frame border.
+\def\slideleftmargin{-0.2in}
+%\def\slideleftmargin{0.55in}
+%\def\sliderightmargin{-1.25in}
+\def\sliderightmargin{-0.875in}
+%\def\slidetopmargin{0.975in}  % magnification has no influence.
+%\def\slidetopmargin{0.65in}
+\def\slidetopmargin{0.275in}  % predrag 03/16/03
+\def\slidebottommargin{0.0in}  % important for page numbers
+%%%%%%%%%%%%%%%%%%%%%%%%
+\def\baselinestretch{0.8}
+
+\makeatletter
+\def\ps@plain{%
+\def\@oddhead{\setcounter{equation}{0}} 
+\let\@evenhead=\@oddhead
+\def\@oddfoot{\hss{\bf --\,\theslide\,--}\hss} 
+\let\@evenfoot=\@oddfoot}
+\makeatother
+
+
+%%%%%%%%%%%%%%%%%%%         END SLIDES  LAYOUT      %%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\newpsobject{lrshadowbox}{psshadowbox}{fillstyle=solid,fillcolor=CyanLight}
+\newpsobject{lrshadowbox}{psshadowbox}{%
+fillstyle=solid,fillcolor=CyanLight,framesep=5pt}
+\newpsobject{lrshadowboxb}{psshadowbox}{%
+fillstyle=solid,fillcolor=CyanLight,framesep=5pt}
+\newpsobject{lrshadowboxf}{psshadowbox}{%
+fillstyle=solid,fillcolor=Seashell,framesep=5pt}
+\newpsobject{lrshadowboxy}{psshadowbox}{%
+fillstyle=solid,fillcolor=YellowLight,framesep=5pt}
+\newpsobject{lrshadowboxw}{psshadowbox}{%
+fillstyle=solid,fillcolor=Wheat,framesep=5pt}
+%%%%%%%%%%%%%%
+\long\def\lrframebox#1{%
+\psframebox[linewidth=1pt,linecolor=Salmon,framearc=0.25,fillcolor=Yellow,
+framesep=3pt]%
+{\begingroup\def\arraystretch{0.8}
+\begin{tabular}{@{}c@{}} #1 \end{tabular}\endgroup}}
+%%%%%%%%%
+
+\long\def\lrshadowarr#1{\psshadowbox%
+[fillstyle=solid,fillcolor=Wheat,framesep=5pt]%
+{$\D
+\begin{array}{@{}>{\D}r@{}>{\D}c@{}>{\D}l@{}} #1 \end{array}$}}
+%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\pagestyle{plain}  %plain
+%%%%%
+%%%%%
+\def\lrdescriptionOPT{%
+%\itemsep=0mm
+\parsep=0mm
+%\parskip=0mm
+\parskip 12pt plus1pt minus2pt
+\topsep=0mm
+\partopsep=0mm}
+%%%%%%%%%%%%%%%         NEW  COLORS                     %%%%%%%%%%%%%
+%\newrgbcolor{reddark}{0.5 0 0}
+\newrgbcolor{bluedark}{0 0 0.5}
+\newcmykcolor{CyanLight}{0.2 0 0 0}
+\newcmykcolor{reddark}{0 1 1 0.3}
+\newcmykcolor{VioletLight}{0.1 0.2 0 0}
+%%%
+%%%%%%%%%%%%          END  SLIDES  LAYOUT                   %%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\let\hat=\widehat
+%\def\hat#1{\BG\reddark\hatORI{#1}\EG}
+
+%\def\hat#1{\BG\settowidth{\tmpLLL}{$\D#1$}%
+%\reddark\mathaccent "0362\relax{%
+%\hbox to\tmpLLL{\black$\D#1$\hfill}}\EG}
+
+
+\newcommand{\singlespace}{
+    \renewcommand{\baselinestretch}{1}\large\normalsize}
+\newcommand{\doublespace}{
+    \renewcommand{\baselinestretch}{1.6}\large\normalsize}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\newcommand{\bce}{\begin{center}}
+\newcommand{\ece}{\end{center}}
+\newcommand{\ket}[1]{| {#1} \rangle}
+\newcommand{\bra}[1]{\langle {#1} |}
+\newcommand{\ave}[1]{\langle {#1} \rangle}
+\newcommand{\tave}[1]{\langle\!\langle{#1}\rangle\!\rangle}
+\newcommand{\mpi}{m_\pi}
+\newcommand{\bpi}{\mbox{\boldmath $\pi$}}
+\newcommand{\bsigma}{\mbox{\boldmath $\sigma$}}
+\newcommand{\btau}{\mbox{\boldmath $\tau$}}
+\newcommand{\opoh}{{\it 1p1h }}
+\newcommand{\tpth}{{\it 2p2h }}    
+\newcommand{\npnh}{{\it npnh }}        
+\newcommand{\sq}{^2}
+\newcommand{\dslash}{\partial\!\!\!/}
+\def\lsim{\mathrel{\rlap{\lower4pt\hbox{\hskip1pt$\sim$}}
+    \raise1pt\hbox{$<$}}}     %less than or approx. symbol
+\def\gsim{\mathrel{\rlap{\lower4pt\hbox{\hskip1pt$\sim$}}
+    \raise1pt\hbox{$>$}}}     %greater than or approx. symbol
+\def\thefootnote{\fnsymbol{footnote}}
+
+
+\begin{document}
+\sloppy
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
